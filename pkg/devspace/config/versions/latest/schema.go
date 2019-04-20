@@ -7,7 +7,7 @@ import (
 )
 
 // Version is the current api version
-const Version string = "v1alpha4"
+const Version string = "v1beta1"
 
 // GetVersion returns the version
 func (c *Config) GetVersion() string {
@@ -226,13 +226,13 @@ type PortForwardingConfig struct {
 	Selector      *string             `yaml:"selector,omitempty"`
 	Namespace     *string             `yaml:"namespace,omitempty"`
 	LabelSelector *map[string]*string `yaml:"labelSelector,omitempty"`
-	PortMappings  *[]*PortMapping     `yaml:"portMappings"`
+	PortMappings  *[]*PortMapping     `yaml:"forward"`
 }
 
 // PortMapping defines the ports for a PortMapping
 type PortMapping struct {
-	LocalPort   *int    `yaml:"localPort"`
-	RemotePort  *int    `yaml:"remotePort"`
+	LocalPort   *int    `yaml:"port"`
+	RemotePort  *int    `yaml:"remotePort,omitempty"`
 	BindAddress *string `yaml:"bindAddress,omitempty"`
 }
 
