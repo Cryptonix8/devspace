@@ -23,7 +23,7 @@ dev:
   - labelSelector:
       app.kubernetes.io/component: default
     excludePaths:
-    - node_modules/
+    - node_modules
 cluster:
   kubeContext: minikube
   namespace: devspace
