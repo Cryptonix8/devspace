@@ -43,15 +43,7 @@ type Downstream struct {
 	RemotePath string
 
 	// watchedFiles is a memory map of the previous state of the changes function
-	watchedFiles map[string]*watchedFile
-}
-
-type watchedFile struct {
-	Name  string
-	Size  int64
-	Mtime int64
-
-	IsDir bool
+	watchedFiles map[string]*remote.Change
 }
 
 // Download sends the file at the temp download location to the client
@@ -91,7 +83,7 @@ func (d *Downstream) Download(stream remote.Downstream_DownloadServer) error {
 	}
 }
 
-// Compress compresses the given files into a tar archive
+// Compress compresses the given files and folders into a tar archive
 func (d *Downstream) compress(writer io.Writer, stream remote.Downstream_DownloadServer) error {
 	// Use compression
 	gw := gzip.NewWriter(writer)
@@ -103,18 +95,18 @@ func (d *Downstream) compress(writer io.Writer, stream remote.Downstream_Downloa
 	writtenFiles := make(map[string]*fileInformation)
 	for {
 		path, err := stream.Recv()
+		if path != nil && writtenFiles[path.Path] == nil {
+			err := recursiveTar(d.RemotePath, path.Path, writtenFiles, tarWriter, true)
+			if err != nil {
+				return errors.Wrap(err, "recursive tar")
+			}
+		}
+
 		if err == io.EOF {
 			return nil
 		}
 		if err != nil {
 			return err
-		}
-
-		if writtenFiles[path.Path] == nil {
-			err := recursiveTar(d.RemotePath, path.Path, writtenFiles, tarWriter)
-			if err != nil {
-				return errors.Wrap(err, "recursive tar")
-			}
 		}
 	}
 }
@@ -126,7 +118,7 @@ func (d *Downstream) Changes(excluded *remote.Excluded, stream remote.Downstream
 		return errors.Wrap(err, "compile paths")
 	}
 
-	newState := make(map[string]*watchedFile)
+	newState := make(map[string]*remote.Change)
 
 	// Walk through the dir
 	walkDir(d.RemotePath, ignoreMatcher, newState)
@@ -140,21 +132,22 @@ func (d *Downstream) Changes(excluded *remote.Excluded, stream remote.Downstream
 	return nil
 }
 
-func streamChanges(basePath string, oldState map[string]*watchedFile, newState map[string]*watchedFile, stream remote.Downstream_ChangesServer) error {
+func streamChanges(basePath string, oldState map[string]*remote.Change, newState map[string]*remote.Change, stream remote.Downstream_ChangesServer) error {
 	if oldState == nil {
-		oldState = make(map[string]*watchedFile)
+		oldState = make(map[string]*remote.Change)
 	}
 
 	// Compare new -> old
 	for _, newFile := range newState {
-		if oldFile, ok := oldState[newFile.Name]; ok {
-			if oldFile.IsDir != newFile.IsDir || oldFile.Size != newFile.Size || oldFile.Mtime != newFile.Mtime {
+		if oldFile, ok := oldState[newFile.Path]; ok {
+			if oldFile.IsDir != newFile.IsDir || oldFile.Size != newFile.Size || oldFile.MtimeUnix != newFile.MtimeUnix || oldFile.MtimeUnixNano != newFile.MtimeUnixNano {
 				err := stream.Send(&remote.Change{
-					ChangeType: remote.ChangeType_CHANGE,
-					Path:       newFile.Name[len(basePath):],
-					Mtime:      newFile.Mtime,
-					Size:       newFile.Size,
-					IsDir:      newFile.IsDir,
+					ChangeType:    remote.ChangeType_CHANGE,
+					Path:          newFile.Path[len(basePath):],
+					MtimeUnix:     newFile.MtimeUnix,
+					MtimeUnixNano: newFile.MtimeUnixNano,
+					Size:          newFile.Size,
+					IsDir:         newFile.IsDir,
 				})
 				if err != nil {
 					return err
@@ -162,11 +155,12 @@ func streamChanges(basePath string, oldState map[string]*watchedFile, newState m
 			}
 		} else {
 			err := stream.Send(&remote.Change{
-				ChangeType: remote.ChangeType_CHANGE,
-				Path:       newFile.Name[len(basePath):],
-				Mtime:      newFile.Mtime,
-				Size:       newFile.Size,
-				IsDir:      newFile.IsDir,
+				ChangeType:    remote.ChangeType_CHANGE,
+				Path:          newFile.Path[len(basePath):],
+				MtimeUnix:     newFile.MtimeUnix,
+				MtimeUnixNano: newFile.MtimeUnixNano,
+				Size:          newFile.Size,
+				IsDir:         newFile.IsDir,
 			})
 			if err != nil {
 				return err
@@ -176,13 +170,14 @@ func streamChanges(basePath string, oldState map[string]*watchedFile, newState m
 
 	// Compare old -> new
 	for _, oldFile := range oldState {
-		if _, ok := newState[oldFile.Name]; ok == false {
+		if _, ok := newState[oldFile.Path]; ok == false {
 			err := stream.Send(&remote.Change{
-				ChangeType: remote.ChangeType_DELETE,
-				Path:       oldFile.Name[len(basePath):],
-				Mtime:      oldFile.Mtime,
-				Size:       oldFile.Size,
-				IsDir:      oldFile.IsDir,
+				ChangeType:    remote.ChangeType_DELETE,
+				Path:          oldFile.Path[len(basePath):],
+				MtimeUnix:     oldFile.MtimeUnix,
+				MtimeUnixNano: oldFile.MtimeUnixNano,
+				Size:          oldFile.Size,
+				IsDir:         oldFile.IsDir,
 			})
 			if err != nil {
 				return err
@@ -193,7 +188,7 @@ func streamChanges(basePath string, oldState map[string]*watchedFile, newState m
 	return nil
 }
 
-func walkDir(path string, ignoreMatcher gitignore.IgnoreParser, state map[string]*watchedFile) {
+func walkDir(path string, ignoreMatcher gitignore.IgnoreParser, state map[string]*remote.Change) {
 	files, err := ioutil.ReadDir(path)
 	if err != nil {
 		// We ignore errors here
@@ -202,23 +197,24 @@ func walkDir(path string, ignoreMatcher gitignore.IgnoreParser, state map[string
 
 	for _, f := range files {
 		absolutePath := filepath.Join(path, f.Name())
-		if ignoreMatcher.MatchesPath(absolutePath) {
+		if ignoreMatcher != nil && ignoreMatcher.MatchesPath(absolutePath) {
 			continue
 		}
 
 		if f.IsDir() {
-			state[absolutePath] = &watchedFile{
-				Name:  absolutePath,
+			state[absolutePath] = &remote.Change{
+				Path:  absolutePath,
 				IsDir: true,
 			}
 
 			walkDir(absolutePath, ignoreMatcher, state)
 		} else {
-			state[absolutePath] = &watchedFile{
-				Name:  absolutePath,
-				Size:  f.Size(),
-				Mtime: f.ModTime().Unix(),
-				IsDir: false,
+			state[absolutePath] = &remote.Change{
+				Path:          absolutePath,
+				Size:          f.Size(),
+				MtimeUnix:     f.ModTime().Unix(),
+				MtimeUnixNano: f.ModTime().UnixNano(),
+				IsDir:         false,
 			}
 		}
 	}

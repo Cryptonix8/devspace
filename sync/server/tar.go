@@ -18,11 +18,7 @@ import (
 type fileInformation struct {
 	Name  string
 	Size  int64
-	Mtime int64
-
-	Mode int64
-	UID  int
-	GID  int
+	Mtime time.Time
 }
 
 func untarAll(reader io.Reader, destPath, prefix string) error {
@@ -93,17 +89,18 @@ func untarNext(tarReader *tar.Reader, destPath, prefix string) (bool, error) {
 		return false, errors.Wrap(err, "out file close")
 	}
 
+	// Set old permissions and owner and group
 	if stat != nil {
 		// Set old permissions correctly
 		_ = os.Chmod(outFileName, stat.Mode())
 
-		// Set owner & group correctly
+		// Set old owner & group correctly
 		if _, ok := stat.Sys().(*syscall.Stat_t); ok {
 			_ = os.Chown(outFileName, int(stat.Sys().(*syscall.Stat_t).Uid), int(stat.Sys().(*syscall.Stat_t).Gid))
 		}
 	}
 
-	// Set mod time correctly
+	// Set mod time from tar header
 	err = os.Chtimes(outFileName, time.Now(), header.FileInfo().ModTime())
 	if err != nil {
 		return false, errors.Wrap(err, "chtimes")
@@ -112,9 +109,8 @@ func untarNext(tarReader *tar.Reader, destPath, prefix string) (bool, error) {
 	return true, nil
 }
 
-func recursiveTar(basePath, relativePath string, writtenFiles map[string]*fileInformation, tw *tar.Writer) error {
+func recursiveTar(basePath, relativePath string, writtenFiles map[string]*fileInformation, tw *tar.Writer, skipFolderContents bool) error {
 	absFilepath := path.Join(basePath, relativePath)
-
 	if writtenFiles[relativePath] != nil {
 		return nil
 	}
@@ -128,26 +124,24 @@ func recursiveTar(basePath, relativePath string, writtenFiles map[string]*fileIn
 	fileInformation := createFileInformationFromStat(relativePath, stat)
 	if stat.IsDir() {
 		// Recursively tar folder
-		return tarFolder(basePath, fileInformation, writtenFiles, stat, tw)
+		return tarFolder(basePath, fileInformation, writtenFiles, stat, tw, skipFolderContents)
 	}
 
 	return tarFile(basePath, fileInformation, writtenFiles, stat, tw)
 }
 
-func tarFolder(basePath string, fileInformation *fileInformation, writtenFiles map[string]*fileInformation, stat os.FileInfo, tw *tar.Writer) error {
+func tarFolder(basePath string, fileInformation *fileInformation, writtenFiles map[string]*fileInformation, stat os.FileInfo, tw *tar.Writer, skipContents bool) error {
 	filepath := path.Join(basePath, fileInformation.Name)
 	files, err := ioutil.ReadDir(filepath)
 	if err != nil {
 		return nil
 	}
 
-	if len(files) == 0 && fileInformation.Name != "" {
+	if skipContents || (len(files) == 0 && fileInformation.Name != "") {
 		// Case empty directory
 		hdr, _ := tar.FileInfoHeader(stat, filepath)
 		hdr.Name = fileInformation.Name
-		hdr.Mode = fileInformation.Mode
-		hdr.Uid = fileInformation.UID
-		hdr.Gid = fileInformation.GID
+		hdr.ModTime = fileInformation.Mtime
 		if err := tw.WriteHeader(hdr); err != nil {
 			return errors.Wrap(err, "tw write header")
 		}
@@ -155,9 +149,11 @@ func tarFolder(basePath string, fileInformation *fileInformation, writtenFiles m
 		writtenFiles[fileInformation.Name] = fileInformation
 	}
 
-	for _, f := range files {
-		if err := recursiveTar(basePath, path.Join(fileInformation.Name, f.Name()), writtenFiles, tw); err != nil {
-			return errors.Wrap(err, "recursive tar")
+	if skipContents == false {
+		for _, f := range files {
+			if err := recursiveTar(basePath, path.Join(fileInformation.Name, f.Name()), writtenFiles, tw, skipContents); err != nil {
+				return errors.Wrap(err, "recursive tar")
+			}
 		}
 	}
 
@@ -172,17 +168,15 @@ func tarFile(basePath string, fileInformation *fileInformation, writtenFiles map
 	if err != nil {
 		return errors.Wrap(err, "open path "+filepath)
 	}
-
 	defer f.Close()
 
 	hdr, err := tar.FileInfoHeader(stat, filepath)
 	if err != nil {
 		return errors.Wrap(err, "tar file info header")
 	}
+
 	hdr.Name = fileInformation.Name
-	hdr.Mode = fileInformation.Mode
-	hdr.Uid = fileInformation.UID
-	hdr.Gid = fileInformation.GID
+	hdr.ModTime = fileInformation.Mtime
 
 	if err := tw.WriteHeader(hdr); err != nil {
 		return errors.Wrap(err, "tw write header")
@@ -204,19 +198,8 @@ func createFileInformationFromStat(relativePath string, stat os.FileInfo) *fileI
 	fileInformation := &fileInformation{
 		Name:  relativePath,
 		Size:  stat.Size(),
-		Mtime: roundMtime(stat.ModTime()),
-	}
-
-	if _, ok := stat.Sys().(*syscall.Stat_t); ok {
-		fileInformation.Mode = int64(stat.Sys().(*syscall.Stat_t).Mode)
-		fileInformation.UID = int(stat.Sys().(*syscall.Stat_t).Uid)
-		fileInformation.GID = int(stat.Sys().(*syscall.Stat_t).Gid)
+		Mtime: stat.ModTime(),
 	}
 
 	return fileInformation
-}
-
-// We need this function because tar rounds the mtime on the server as well
-func roundMtime(mtime time.Time) int64 {
-	return mtime.Round(time.Second).Unix()
 }

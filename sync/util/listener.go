@@ -1,7 +1,6 @@
 package util
 
 import (
-	"fmt"
 	"net"
 )
 
@@ -25,10 +24,7 @@ func (lis *StdinListener) Ready(conn net.Conn) {
 
 // Accept implements interface
 func (lis *StdinListener) Accept() (net.Conn, error) {
-	conn := <-lis.connChan
-	fmt.Println("Connection accepted")
-
-	return conn, nil
+	return <-lis.connChan, nil
 }
 
 // Close implements interface

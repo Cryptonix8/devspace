@@ -44,15 +44,17 @@ func (u *Upstream) Remove(stream remote.Upstream_RemoveServer) error {
 	// Receive file
 	for {
 		path, err := stream.Recv()
+		if path != nil {
+			// Just remove everything inside and ignore any errors
+			os.RemoveAll(filepath.Join(u.UploadPath, path.Path))
+		}
+
 		if err == io.EOF {
 			return stream.SendAndClose(&remote.Empty{})
 		}
 		if err != nil {
 			return err
 		}
-
-		// Just remove everything inside and ignore any errors
-		os.RemoveAll(filepath.Join(u.UploadPath, path.Path))
 	}
 }
 
@@ -83,19 +85,21 @@ func (u *Upstream) writeTar(writer io.WriteCloser, stream remote.Upstream_Upload
 	// Receive file
 	for {
 		chunk, err := stream.Recv()
+		if chunk != nil {
+			n, err := writer.Write(chunk.Content)
+			if err != nil {
+				return err
+			}
+			if n != len(chunk.Content) {
+				return fmt.Errorf("Error writing data: bytes written %d != expected %d", n, len(chunk.Content))
+			}
+		}
+
 		if err == io.EOF {
 			return nil
 		}
 		if err != nil {
 			return err
-		}
-
-		n, err := writer.Write(chunk.Content)
-		if err != nil {
-			return err
-		}
-		if n != len(chunk.Content) {
-			return fmt.Errorf("Error writing data: bytes written %d != expected %d", n, len(chunk.Content))
 		}
 	}
 }
