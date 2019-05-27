@@ -43,10 +43,12 @@ type Upstream struct {
 func (u *Upstream) Remove(stream remote.Upstream_RemoveServer) error {
 	// Receive file
 	for {
-		path, err := stream.Recv()
-		if path != nil {
-			// Just remove everything inside and ignore any errors
-			os.RemoveAll(filepath.Join(u.UploadPath, path.Path))
+		paths, err := stream.Recv()
+		if paths != nil {
+			for _, path := range paths.Paths {
+				// Just remove everything inside and ignore any errors
+				os.RemoveAll(filepath.Join(u.UploadPath, path))
+			}
 		}
 
 		if err == io.EOF {
