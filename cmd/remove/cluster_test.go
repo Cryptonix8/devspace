@@ -17,7 +17,6 @@ import (
 	cloudconfig "github.com/devspace-cloud/devspace/pkg/devspace/cloud/config"
 	cloudlatest "github.com/devspace-cloud/devspace/pkg/devspace/cloud/config/versions/latest"
 	"github.com/devspace-cloud/devspace/pkg/devspace/cloud/token"
-	"github.com/devspace-cloud/devspace/pkg/devspace/config/constants"
 	"github.com/devspace-cloud/devspace/pkg/util/log"
 	"github.com/devspace-cloud/devspace/pkg/util/survey"
 	homedir "github.com/mitchellh/go-homedir"
@@ -89,9 +88,8 @@ type removeClusterTestCase struct {
 	provider         string
 	providerList     []*cloudlatest.Provider
 
-	expectedOutput   string
-	expectedPanic    string
-	expectConfigFile bool
+	expectedOutput string
+	expectedPanic  string
 }
 
 func TestRunRemoveCluster(t *testing.T) {
@@ -262,8 +260,4 @@ func testRunRemoveCluster(t *testing.T, testCase removeClusterTestCase) {
 	}).RunRemoveCluster(nil, testCase.args)
 
 	assert.Equal(t, logOutput, testCase.expectedOutput, "Unexpected output in testCase %s", testCase.name)
-
-	err = os.Remove(constants.DefaultConfigPath)
-	assert.Equal(t, !os.IsNotExist(err), testCase.expectConfigFile, "Unexpectedly saved or not saved in testCase %s", testCase.name)
-
 }
