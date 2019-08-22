@@ -120,7 +120,7 @@ func TestRunRemoveContext(t *testing.T) {
 			expectedPanic: "Error retrieving space a:b:c: Error parsing space name a:b:c: Expected : only once",
 		},
 		removeContextTestCase{
-			name:     "Unparsable space name",
+			name:     "Delete one space successfully",
 			provider: "myProvider",
 			providerList: []*cloudlatest.Provider{
 				&cloudlatest.Provider{
