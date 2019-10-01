@@ -36,9 +36,9 @@ type enterTestCase struct {
 
 	containerFlag     string
 	labelSelectorFlag string
-	namespaceFlag     string
 	podFlag           string
 	pickFlag          bool
+	globalFlags       flags.GlobalFlags
 
 	expectedOutput string
 	expectedErr    string
@@ -77,14 +77,6 @@ func TestEnter(t *testing.T) {
 
 	testCases := []enterTestCase{
 		enterTestCase{
-			name:       "Invalid kube config",
-			fakeConfig: &latest.Config{},
-			fakeKubeConfig: &customKubeConfig{
-				rawConfigError: fmt.Errorf("RawConfigError"),
-			},
-			expectedErr: "new kube client: RawConfigError",
-		},
-		/*enterTestCase{
 			name:       "Unparsable generated.yaml",
 			fakeConfig: &latest.Config{},
 			files: map[string]interface{}{
@@ -93,6 +85,23 @@ func TestEnter(t *testing.T) {
 			expectedErr: "yaml: unmarshal errors:\n  line 1: cannot unmarshal !!str `unparsable` into generated.Config",
 		},
 		enterTestCase{
+			name:       "Invalid global flags",
+			fakeConfig: &latest.Config{},
+			globalFlags: flags.GlobalFlags{
+				KubeContext:   "a",
+				SwitchContext: true,
+			},
+			expectedErr: "Flag --kube-context cannot be used together with --switch-context",
+		},
+		enterTestCase{
+			name:       "Invalid kube config",
+			fakeConfig: &latest.Config{},
+			fakeKubeConfig: &customKubeConfig{
+				rawConfigError: fmt.Errorf("RawConfigError"),
+			},
+			expectedErr: "new kube client: RawConfigError",
+		},
+		/*enterTestCase{
 			name: "cloud space can't be resumed",
 			files: map[string]interface{}{
 				"devspace.yaml":            &latest.Config{},
@@ -158,9 +167,7 @@ func testEnter(t *testing.T, testCase enterTestCase) {
 	}
 
 	err = (&EnterCmd{
-		GlobalFlags: &flags.GlobalFlags{
-			Namespace: testCase.namespaceFlag,
-		},
+		GlobalFlags:   &testCase.globalFlags,
 		Container:     testCase.containerFlag,
 		LabelSelector: testCase.labelSelectorFlag,
 		Pod:           testCase.podFlag,
