@@ -68,13 +68,18 @@ images:
 # Defines an array of everything (component, Helm chart, Kubernetes maninfests) 
 # that will be deployed with DevSpace in the specified order
 deployments:
-- name: quickstart-nodejs               # Name of this deployment
-  component:                            # Deploy a component (alternatives: helm, kubectl)
-    containers:                         # Defines an array of containers that run in the same pods started by this component
-    - image: reg.tld/username/devspace  # Image of this container
-    service:                            # Expose this component with a Kubernetes service
-      ports:                            # Array of container ports to expose through the service
-      - port: 3000                      # Exposes container port 3000 on service port 3000
+- name: quickstart-nodejs                 # Name of this deployment
+  helm:                                   # Deploy using Helm
+    chart:                                # Helm chart to be deployed
+      name: component-chart               # DevSpace component chart is a general-purpose Helm chart
+      version: v0.0.6
+      repo: https://charts.devspace.cloud
+    values:                               # Override Values for chart (van also be set using valuesFiles option)
+      containers:                         # Defines an array of containers that run in the same pods started by this component
+      - image: reg.tld/username/devspace  # Image of this container
+      service:                            # Expose this component with a Kubernetes service
+        ports:                            # Array of container ports to expose through the service
+        - port: 3000                      # Exposes container port 3000 on service port 3000
 
 # Settings for development mode (will be explained later)
 dev: ...

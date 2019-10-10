@@ -37,7 +37,9 @@ Lists configuration
 * [devspace list available-components](../../cli/commands/devspace_list_available-components)	 - Lists all available components
 * [devspace list clusters](../../cli/commands/devspace_list_clusters)	 - Lists all connected clusters
 * [devspace list commands](../../cli/commands/devspace_list_commands)	 - Lists all custom DevSpace commands
+* [devspace list contexts](../../cli/commands/devspace_list_contexts)	 - Lists all kube contexts
 * [devspace list deployments](../../cli/commands/devspace_list_deployments)	 - Lists and shows the status of all deployments
+* [devspace list namespaces](../../cli/commands/devspace_list_namespaces)	 - Lists all namespaces in the current context
 * [devspace list ports](../../cli/commands/devspace_list_ports)	 - Lists port forwarding configurations
 * [devspace list profiles](../../cli/commands/devspace_list_profiles)	 - Lists all DevSpace profiles
 * [devspace list providers](../../cli/commands/devspace_list_providers)	 - Lists all providers
