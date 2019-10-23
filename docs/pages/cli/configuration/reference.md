@@ -59,6 +59,7 @@ docker:                             # struct   | Options for building images wit
   preferMinikube: true              # bool     | If available, use minikube's in-built docker daemon instaed of local docker daemon (default: true)
   skipPush: false                   # bool     | Skip pushing image to registry, recommended for minikube (Default: false)
   disableFallback: false            # bool     | Disable using kaniko as fallback when Docker is not installed (Default: false)
+  useBuildKit: true                 # bool     | Enable BuildKit for Docker build process (default: false)
   options: ...                      # struct   | Set build general build options
 ```
 
