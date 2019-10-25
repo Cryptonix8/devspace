@@ -2,8 +2,10 @@
   overflow-y: auto;
   overflow-x: hidden;
   max-height: calc(100% - 50px);
-  padding: 3px 10px;
-  padding-left: 3px;
+  padding-left: 30px;
+  padding-top: 30px;
+  padding-bottom: 3px;
+  padding-right: 10px;
   width: 100%;
 
   &::-webkit-scrollbar-button {
