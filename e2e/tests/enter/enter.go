@@ -117,12 +117,12 @@ func beforeTest(f *utils.BaseCustomFactory) error {
 	}
 
 	f.Client = client
-	err = deployConfig.Run(f, nil, []string{"/bin/sh sleep 999999"})
+	err = deployConfig.Run(f, nil, nil)
 	if err != nil {
 		return errors.Errorf("An error occured while deploying: %v", err)
 	}
 
-	time.Sleep(20 * time.Second)
+	time.Sleep(5 * time.Second)
 
 	// Checking if pods are running correctly
 	err = utils.AnalyzePods(client, f.Namespace, f.GetLog())
