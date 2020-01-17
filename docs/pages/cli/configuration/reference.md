@@ -5,14 +5,15 @@ sidebar_label: Config Reference
 
 ## `version`
 ```yaml
-version: v1beta5                   # string   | Version of the config
+version: v1beta6                   # string   | Version of the config
 ```
 
 <details>
 <summary>
 ### List of supported versions
 </summary>
-- v1beta5   ***latest***
+- v1beta6   ***latest***
+- v1beta5
 - v1beta4
 - v1beta3
 - v1beta2
@@ -80,7 +81,7 @@ kaniko:                             # struct   | Options for building images wit
 ```yaml
 custom:                             # struct   | Options for building images with a custom build script
   command: "./scripts/builder"      # string   | Command to be executed for building (e.g. path to build script or executable)
-  flags: []                         # string[] | Array of arguments for the custom build command
+  args: []                          # string[] | Array of arguments for the custom build command
   imageFlag: string                 # string   | Name of the flag that DevSpace uses to pass the image name + tag to the build script
   onChange: []                      # string[] | Array of paths (glob format) to check for file changes to see if image needs to be rebuild
 ```

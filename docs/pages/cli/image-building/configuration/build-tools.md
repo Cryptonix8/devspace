@@ -283,7 +283,7 @@ images:
     build:
       custom:
         command: ./build
-        flags:
+        args:
         - "--arg1"
         - "arg-value-1"
         - "--arg2"
@@ -293,12 +293,12 @@ images:
 The image `backend` would be built using the command `./build --arg1=arg-value-1 --arg2=arg-value-2 "[IMAGE]:[TAG]"` while `[IMAGE]` would be replaced with the `image` option (in this case: `john/appbackend`) and `[TAG]` would be replaced with the tag generated according to the [tagging schema](../../../cli/image-building/configuration/overview-specification#images-tag-tagging-schema).
 
 
-### `custom.flags`
-The `onChange` option expects an array of strings which represent additional flags and arguments that should be passed to the custom build command.
+### `custom.args`
+The `args` option expects an array of strings which represent additional flags and arguments that should be passed to the custom build command.
 
-#### Default Value For `flags`
+#### Default Value For `args`
 ```yaml
-flags: []
+args: []
 ```
 
 #### Example
