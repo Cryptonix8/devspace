@@ -3,14 +3,16 @@ title: Build Images with kaniko
 sidebar_label: kaniko
 ---
 
-import FragmentBuildOptionsTarget from '@site/pages/fragments/build-option-target.mdx';
-import FragmentBuildOptionsNetwork from '@site/pages/fragments/build-option-network.mdx';
-import FragmentBuildOptionsBuildArgs from '@site/pages/fragments/build-option-buildArgs.mdx';
+import FragmentBuildOptionsTarget from '../../fragments/build-option-target.mdx';
+import FragmentBuildOptionsNetwork from '../../fragments/build-option-network.mdx';
+import FragmentBuildOptionsBuildArgs from '../../fragments/build-option-buildArgs.mdx';
 
 ## `kaniko`
 Using `kaniko` as build tool allows you to build images direclty inside your Kubernetes cluster without a Docker daemon. DevSpace simply starts a build pod and builds the image using `kaniko`.
 
-> After the build process completes, the build pod started for the kaniko build process will be deleted again.
+:::note Automatic Cleanup
+After the build process completes, the build pod started for the kaniko build process will be deleted again.
+:::
 
 To set `kaniko` as default build tool use the following configuration:
 ```yaml
@@ -54,7 +56,9 @@ The `snapshotMode` option expects a string that can have the following values:
 - `full` tells kaniko to do a full filesystem snapshot (default)
 - `time` tells kaniko to do a filesystem snapshot based on `mtime`
 
-> See [limitations related to kaniko snapshots using `mtime`](https://github.com/GoogleContainerTools/kaniko#mtime-and-snapshotting).
+:::warning Limitations
+See [limitations related to kaniko snapshots using `mtime`](https://github.com/GoogleContainerTools/kaniko#mtime-and-snapshotting).
+:::
 
 #### Default Value For `snapshotMode`
 ```yaml
@@ -83,7 +87,9 @@ images:
 ### `flags`
 The `flags` option expects an array of strings that will be passed as flags and values for these flags when running the kaniko build command.
 
-> Take a look at the kaniko documentation for a full [list of available flags](https://github.com/GoogleContainerTools/kaniko#additional-flags).
+:::note Kaniko Documentation
+Take a look at the kaniko documentation for a full [list of available flags](https://github.com/GoogleContainerTools/kaniko#additional-flags).
+:::
 
 #### Default Value For `flags`
 ```yaml
@@ -131,7 +137,9 @@ The image `backend` would be built using kaniko and the build pod started to run
 ### `insecure`
 The `insecure` option expects a boolean stating if kaniko should allow to push to an insecure (plain HTTP instead of HTTPS) registry.
 
-> This option should only be set to `true` for testing purposes.
+:::warning
+This option should only be set to `true` for testing purposes.
+:::
 
 #### Default Value For `insecure`
 ```yaml
@@ -154,7 +162,9 @@ The image `backend` would be built using kaniko and pushing to the insecure regi
 ### `pullSecret`
 The `pullSecret` option expects a string with the name of a Kubernetes secret which is used by kaniko as pull secret (e.g. for pulling the base image defined in the `FROM` statement of the Dockerfile).
 
-> In most cases, DevSpace already makes sure that kaniko gets the correct pull secrets to push and pull to registries.
+:::info
+In most cases, DevSpace already makes sure that kaniko gets the correct pull secrets to push and pull to registries.
+:::
 
 #### Default Value For `pullSecret`
 ```yaml

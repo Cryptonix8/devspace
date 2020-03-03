@@ -3,7 +3,8 @@ title: Environment Variables
 sidebar_label: "source: env"
 ---
 
-import FragmentEnvDefault from '@site/pages/fragments/env-default.mdx';
+import FragmentVarsName from '../../fragments/vars-name.mdx';
+import FragmentVarsDefault from '../../fragments/vars-default.mdx';
 
 If the `source` is `env`, DevSpace will **<u>not</u>** ask the user a question and instead use environment variables to determine the value of the variable.
 ```yaml {3,5-7}
@@ -16,13 +17,17 @@ vars:
   default: "5.5"
 ```
 
+:::info
+If `source` is `env` and the environment variable is **not** defined, DevSpace will use the [`default` value](#default) or terminate with a fatal error, if there is **no** [`default` value](#default) configured.
+:::
 
 ## Configuration
 
+### `name`
+
+<FragmentVarsName/>
+
+
 ### `default`
 
-<FragmentEnvDefault/>
-
-:::info
-Is the `source` is `env` and the environment variable is **not** defined, DevSpace will use the [`default` value](#default) or terminate with a fatal error, if there is **no** [`default` value](#default) configured.
-:::
+<FragmentVarsDefault/>

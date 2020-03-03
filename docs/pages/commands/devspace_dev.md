@@ -39,7 +39,7 @@ Open terminal instead of logs:
       --deployments string     Only deploy a specifc deployment (You can specify multiple deployments comma-separated
       --exit-after-deploy      Exits the command after building the images and deploying the project
   -b, --force-build            Forces to build every image
-      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies)
+      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies) (default true)
   -d, --force-deploy           Forces to deploy every deployment
   -h, --help                   help for dev
   -i, --interactive            Enable interactive mode for images (overrides entrypoint with sleep command) and start terminal proxy
@@ -50,9 +50,11 @@ Open terminal instead of logs:
       --skip-push              Skips image pushing, useful for minikube deployment
       --sync                   Enable code synchronization (default true)
   -t, --terminal               Open a terminal instead of showing logs
+      --timeout int            Timeout until dev should stop waiting and fail (default 120)
       --ui                     Start the ui server (default true)
       --verbose-dependencies   Deploys the dependencies verbosely
       --verbose-sync           When enabled the sync will log every file change
+      --wait                   If true will wait first for pods to be running or fails after given timeout
 ```
 
 

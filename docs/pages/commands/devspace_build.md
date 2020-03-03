@@ -28,10 +28,10 @@ Builds all defined images and pushes them
       --allow-cyclic           When enabled allows cyclic dependencies
       --build-sequential       Builds the images one after another instead of in parallel
   -b, --force-build            Forces to build every image
-      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies)
+      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies) (default true)
   -h, --help                   help for build
       --skip-push              Skips image pushing, useful for minikube deployment
-  -t, --tag string             Use the given tag for all built images
+  -t, --tag strings            Use the given tag for all built images
       --verbose-dependencies   Builds the dependencies verbosely
 ```
 
