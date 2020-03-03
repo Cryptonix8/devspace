@@ -34,10 +34,11 @@ devspace sync --container-path=/my-path
 ```
   -c, --container string           Container name within pod where to execute command
       --container-path string      Container path to use (Default is working directory)
-      --download-on-initial-sync   Downloads all locally non existing remote files in the beginning (default true)
+      --download-on-initial-sync   DEPRECATED: Downloads all locally non existing remote files in the beginning (default true)
       --download-only              If set DevSpace will only download files
   -e, --exclude strings            Exclude directory from sync
   -h, --help                       help for sync
+      --initial-sync string        The initial sync strategy to use (mirrorLocal, mirrorRemote, preferLocal, preferRemote, preferNewest, keepAll)
   -l, --label-selector string      Comma separated key=value selector list (e.g. release=test)
       --local-path string          Local path to use (Default is current directory
       --no-watch                   Synchronizes local and remote and then stops
@@ -61,4 +62,3 @@ devspace sync --container-path=/my-path
   -s, --switch-context        Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
       --var strings           Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
 ```
-

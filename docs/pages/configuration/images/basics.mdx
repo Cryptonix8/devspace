@@ -5,7 +5,7 @@ sidebar_label: Basics
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import FragmentFaqImageContext from '@site/pages/fragments/faq-image-context.mdx';
+import FragmentFaqImageContext from '../../fragments/faq-image-context.mdx';
 
 Images are configured within the `images` section of the `devspace.yaml`.
 
@@ -46,11 +46,13 @@ images:
 </TabItem>
 <TabItem value="tagging">
 
-```yaml {4}
+```yaml {4-6}
 images:
   backend:
     image: image.company.tld/appbackend
-    tag: dev-${DEVSPACE_GIT_COMMIT}-${DEVSPACE_RANDOM}
+    tags:
+    - latest
+    - dev-${DEVSPACE_GIT_COMMIT}-${DEVSPACE_RANDOM}
   database:
     image: image.company.tld/appbackend
 ```

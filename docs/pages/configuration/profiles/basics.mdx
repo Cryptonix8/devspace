@@ -3,7 +3,7 @@ title: Config Profiles
 sidebar_label: Basics
 ---
 
-import FragmentInfoPrintConfig from '@site/pages/fragments/tip-print-config.mdx';
+import FragmentInfoPrintConfig from '../../fragments/tip-print-config.mdx';
 
 DevSpace allows you to define different profiles for different use cases (e.g. working on different services in the same project, starting certain debugging enviroment) or for different deployment targets (e.g. dev, staging production).
 
@@ -29,7 +29,7 @@ images:
   backend-debugger:
     image: john/debugger
 deployments:
-- name: app-backend
+- name: backend
   helm:
     componentChart: true
     values:
@@ -43,9 +43,9 @@ profiles:
     path: images.backend.image
     value: john/prodbackend
   - op: remove
-    path: deployments[0].helm.values.containers[1]
+    path: deployments.name=backend.helm.values.containers[1]
   - op: add
-    path: deployments[0].helm.values.containers
+    path: deployments.name=backend.helm.values.containers
     value:
       image: john/cache
 ```

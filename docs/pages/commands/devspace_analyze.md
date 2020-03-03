@@ -30,8 +30,10 @@ devspace analyze --namespace=mynamespace
 ## Flags
 
 ```
-  -h, --help   help for analyze
-      --wait   Wait for pods to get ready if they are just starting (default true)
+  -h, --help          help for analyze
+      --patient       If true, analyze will ignore failing pods and events until every deployment, statefulset, replicaset and pods are ready or the timeout is reached
+      --timeout int   Timeout until analyze should stop waiting (default 120)
+      --wait          Wait for pods to get ready if they are just starting (default true)
 ```
 
 
