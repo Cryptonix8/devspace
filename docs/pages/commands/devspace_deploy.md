@@ -34,12 +34,14 @@ devspace deploy --kube-context=deploy-context
       --dependency strings     Deploys only the specific named dependencies
       --deployments string     Only deploy a specifc deployment (You can specify multiple deployments comma-separated
   -b, --force-build            Forces to (re-)build every image
-      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies)
+      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies) (default true)
   -d, --force-deploy           Forces to (re-)deploy every deployment
   -h, --help                   help for deploy
       --skip-build             Skips building of images
       --skip-push              Skips image pushing, useful for minikube deployment
+      --timeout int            Timeout until deploy should stop waiting (default 120)
       --verbose-dependencies   Deploys the dependencies verbosely
+      --wait                   If true will wait for pods to be running or fails after given timeout
 ```
 
 

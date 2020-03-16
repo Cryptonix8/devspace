@@ -5,7 +5,7 @@ sidebar_label: helm
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import FragmentInfoComponentChart from '@site/pages/fragments/info-component-chart.mdx';
+import FragmentInfoComponentChart from '../../fragments/info-component-chart.mdx';
 
 To deploy Helm charts, you need to configure them within the `deployments` section of the `devspace.yaml`.
 
@@ -116,13 +116,11 @@ deployments:
 ```
 
 ### `chart.name`
-The `name` option expects a string stating either:
+The `name` option is mandatory and expects a string stating either:
 - **a path to a local chart** that is stored on the filesystem
 - **or the name of a remote chart** that is stored in a repository (either the default (stable) repository or one specified via [`repo` option](#chartrepo))
 
 DevSpace follows the same behavior as `helm install` and first checks if the path specified in `name` exists on the file system and is a valid chart. If not, DevSpace will assume that the `name` is not a path but the name of a remote chart located in a chart repository.
-
-> Specifying the `name` option for Helm deployments is mandatory.
 
 #### Example: Simple Helm Deployment
 ```yaml
@@ -147,7 +145,7 @@ version: ""
 ```
 
 :::note Latest Version
-If no version is specified, Helm will be default use the latest version of the chart.
+If no version is specified, Helm will by default use the latest version of the chart.
 :::
 
 #### Example: Custom Chart Version
@@ -194,7 +192,7 @@ helm install database custom-chart --repo "https://my-repo.tld/"
 
 
 ## Values
-Helm chart can be configured by overriding the default values of the chart.
+Helm charts can be configured by overriding the default values of the chart.
 
 ### `values`
 The `values` option expects an object with values that should be overriding the default values of this Helm chart.
@@ -204,7 +202,7 @@ Compared to the `valuesFiles` option, using `values` has the following advantage
 - It allows you to use [dynamic config variables](../../configuration/variables/basics.mdx)
 
 :::info
-Because both, `values` and `valuesFiles`, have advantages and disadvantages, it if often useful to combine them. When setting both, values defined in `values` have precedence over values defined in `valuesFiles`.
+Because both, `values` and `valuesFiles`, have advantages and disadvantages, it is often useful to combine them. When setting both, values defined in `values` have precedence over values defined in `valuesFiles`.
 :::
 
 #### Default Value for `values`
@@ -238,7 +236,7 @@ Compared to the `values` option, using `valuesFiles` has the following advantage
 - It allows you to run Helm commands directly without DevSpace, e.g. `helm upgrade [NAME] -f mysql/values.yaml`
 
 :::info
-Because both, `values` and `valuesFiles`, have advantages and disadvantages, it if often useful to combine them. When setting both, values defined in `values` have precedence over values defined in `valuesFiles`.
+Because both, `values` and `valuesFiles`, have advantages and disadvantages, it is often useful to combine them. When setting both, values defined in `values` have precedence over values defined in `valuesFiles`.
 :::
 
 #### Default Value for `valuesFiles`
@@ -292,7 +290,7 @@ deployments:
 ## Helm Options
 
 ### `wait`
-The `wait` option expects a boolean that will be used for the [helm flag `--wait`](https://helm.sh/docs/using_helm/#helpful-options-for-install-upgrade-rollback).
+The `wait` option expects a boolean that will be used for the [helm flag `--wait`](https://helm.sh/docs/intro/using_helm/#helpful-options-for-installupgraderollback).
 
 #### Default Value for `wait`
 ```yaml
@@ -315,7 +313,7 @@ helm install database stable/mysql --wait
 ```
 
 ### `timeout`
-The `timeout` option expects an integer representing a number of seconds that will be used for the [helm flag `--timeout`](https://helm.sh/docs/using_helm/#helpful-options-for-install-upgrade-rollback).
+The `timeout` option expects an integer representing a number of seconds that will be used for the [helm flag `--timeout`](https://helm.sh/docs/intro/using_helm/#helpful-options-for-installupgraderollback).
 
 #### Default Value for `timeout`
 ```yaml
@@ -338,7 +336,7 @@ helm install database stable/mysql --timeout=300
 ```
 
 ### `force`
-The `force` option expects a boolean that will be used for the [helm flag `--force`](https://helm.sh/docs/helm/#helm-upgrade).
+The `force` option expects a boolean that will be used for the [helm flag `--force`](https://helm.sh/docs/helm/helm_upgrade).
 
 #### Default Value for `force`
 ```yaml
@@ -463,7 +461,7 @@ v2: false
 ```
 
 ### `tillerNamespace`
-The `tillerNamespace` option expects a string that will be used for the [helm flag `--tiller-namespace`](https://helm.sh/docs/using_helm/#helpful-options-for-install-upgrade-rollback).
+The `tillerNamespace` option expects a string that will be used for the [helm flag `--tiller-namespace`](https://helm.sh/docs/intro/using_helm/#helpful-options-for-installupgraderollback).
 
 :::warning Helm 2 Only
 This config option is only used when [`v2: true`](#v2) is configured as well.
@@ -494,6 +492,18 @@ Deploying the above example would roughly be equivalent to this command:
 # Helm v2 CLI
 helm install --name database stable/mysql --tiller-namespace=my-tiller-ns
 ```
+
+
+### `path`
+The `path` option is optional and expects a string with the path of an Helm v2 binary / executable file which should be used for Helm v2 deployments.
+
+:::warning Helm 2 Only
+This config option is only used when [`v2: true`](#v2) is configured as well.
+:::
+
+:::warning
+Setting `path` makes it much harder to share your `devspace.yaml` with other team mates. It is recommended to add `helm` to your `$PATH` environment variable instead.
+:::
 
 
 ## General Options

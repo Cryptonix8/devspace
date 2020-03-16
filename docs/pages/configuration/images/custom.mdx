@@ -6,12 +6,16 @@ sidebar_label: custom
 ## `custom`
 Using `custom` as build tool allows you to define a custom command for building images. This is particularly useful if you want to use a remote build system such as Google Cloud Build.
 
-> Make sure your `custom` build command terminates with exit code 0 when the build process was successful.
+:::warning
+Make sure your `custom` build command terminates with exit code 0 when the build process was successful.
+:::
 
 ### `command`
 The `onChange` option expects an array of strings which represent paths to files or folders that should be watched for changes. DevSpace uses these paths and the hash values it stores about these paths for evaluating if an image should be rebuilt or if the image building can be skipped because the context of the image has not changed.
 
-> It is highly recommended to specify this option when using `custom` as build tool in order to speed up the build process.
+:::info
+It is highly recommended to specify this option when using `custom` as build tool in order to speed up the build process.
+:::
 
 #### Example: Building Images With `custom` Build Command
 ```yaml
@@ -73,7 +77,9 @@ The image `backend` would be built using the command `./build --arg1=arg-value-1
 ### `onChange`
 The `onChange` option expects an array of strings which represent paths to files or folders that should be watched for changes. DevSpace uses these paths and the hash values it stores about these paths for evaluating if an image should be rebuilt or if the image building can be skipped because the context of the image has not changed.
 
-> It is highly recommended to specify this option when using `custom` as build tool in order to speed up the build process.
+:::info
+It is highly recommended to specify this option when using `custom` as build tool in order to speed up the build process.
+:::
 
 #### Default Value For `onChange`
 ```yaml
