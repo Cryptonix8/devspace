@@ -86,6 +86,29 @@ subPath: /
 ```
 
 
+## Git Options
+
+### `source.disableShallow`
+The `source.disableShallow` option expects a boolean that prevents DevSpace from using shallow clones (git flag `--depth 1`) when retrieving a dependency via git clone.
+
+:::info Shallow Clone By Default
+DevSpace uses shallow clones of git dependencies which reduces the time to retrieve the dependency.
+:::
+
+#### Default Value For `source.disableShallow`
+```yaml
+disableShallow: false
+```
+
+### `source.cloneArgs`
+The `source.cloneArgs` option expects an array of additional arguments that DevSpace will pass when cloning a git dependency using the `git clone` command.
+
+#### Default Value For `source.cloneArgs`
+```yaml
+cloneArgs: []
+```
+
+
 ## General Options
 
 ### `profile`
