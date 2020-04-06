@@ -1,7 +1,7 @@
 package v1beta7
 
 import (
-	next "github.com/devspace-cloud/devspace/pkg/devspace/config/versions/latest"
+	next "github.com/devspace-cloud/devspace/pkg/devspace/config/versions/v1beta8"
 	"github.com/devspace-cloud/devspace/pkg/util/log"
 	"github.com/ghodss/yaml"
 	"reflect"
