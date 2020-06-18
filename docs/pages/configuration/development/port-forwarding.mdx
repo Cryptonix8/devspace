@@ -1,6 +1,6 @@
 ---
 title: Configure Port-Forwarding
-sidebar_label: ports
+sidebar_label: ports[].forward
 ---
 
 Port-forwarding allows you to access your application on `localhost:[PORT]` by forwarding the network traffic from a localhost port to a specified port of a container.
@@ -54,7 +54,7 @@ If DevSpace is unable to establish a port-forwarding connection to the selected 
 ### `imageName`
 The `imageName` option expects a string with the name of an image from the `images` section of the `devspace.yaml`. Using `imageName` tells DevSpace to select the container/pod based on the referenced image that was last built using DevSpace.
 
-:::warning 
+:::warning
 Using `imageName` is not possible if multiple deployments use the same image that belongs to this `imageName` referencing the `images` section of the `devspace.yaml`.
 :::
 
@@ -85,7 +85,7 @@ dev:
     forward:
     - port: 3000
 ```
-**Explanation:**  
+**Explanation:**
 - The above example defines two images that can be used as `imageName`: `backend` and `backend-debugger`
 - The deployment starts two containers and each of them uses an image from the `images` section.
 - The `imageName` option of the first port-forwarding configuration in the `dev.ports` section references `backend`. That means DevSpace would select the first container for port-forwarding, as this container uses the `image: john/devbackend` which belongs to the `backend` image as defined in the `images` section.
@@ -126,7 +126,7 @@ dev:
     - port: 8080
       remotePort: 80
 ```
-**Explanation:**  
+**Explanation:**
 - The `labelSelector` would select the pod created for the component deployment `app-backend`.
 - Because containers in the same pod share the same network stack, we do not need to specify which container should be selected.
 
@@ -134,7 +134,7 @@ dev:
 ### `namespace`
 The `namespace` option expects a string with a Kubernetes namespace used to select the pod from.
 
-:::warning 
+:::warning
 It is generally **not** needed (nor recommended) to specify the `namespace` option because, by default, DevSpace uses the default namespace of your current kube-context which is usually the one that has been used to deploy your containers to.
 :::
 
