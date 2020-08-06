@@ -9,7 +9,7 @@ To control the default behavior when using the interactive mode, you can configu
 ```yaml {24-37}
 images:
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
   backend:
     image: john/appbackend
   database:
@@ -20,7 +20,7 @@ deployments:
     componentChart: true
     values:
       containers:
-      - image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+      - image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
 - name: app-backend
   helm:
     componentChart: true
@@ -72,7 +72,7 @@ By default, DevSpace asks which image to override when starting interactive mode
 ```yaml {25-34}
 images:
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
   backend:
     image: john/appbackend
   database:
@@ -83,7 +83,7 @@ deployments:
     componentChart: true
     values:
       containers:
-      - image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+      - image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
 - name: app-backend
   helm:
     componentChart: true
@@ -131,7 +131,7 @@ If `command` is a non-interactive command that terminates, DevSpace will run the
 ```yaml {25-27}
 images:
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
   backend:
     image: john/appbackend
   database:
@@ -142,7 +142,7 @@ deployments:
     componentChart: true
     values:
       containers:
-      - image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+      - image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
 - name: app-backend
   helm:
     componentChart: true

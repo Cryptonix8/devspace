@@ -42,7 +42,7 @@ images:
       kaniko:
         cache: true
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
     build:
       kaniko:
         cache: false
@@ -75,7 +75,7 @@ images:
       kaniko:
         cache: true
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
     build:
       kaniko:
         snapshotMode: time
@@ -255,6 +255,28 @@ images:
 The above configuration would create a kaniko container which mounts the following volumes:
 - All keys within the ConfigMap `my-configmap` will be mounted as files within the folder `/some/configmap/dir`. The filenames will be the keys within the ConfigMap.
 - The key `aws-token` within the Secret `my-secret` will be mounted as the file `/some/secret/dir/token.json`.
+
+
+### `resources`
+The `resources` option expects a Kubernetes resource object, so that the kaniko pod can specify `requests` and `limits` for resources such as `memory` and `cpu`.
+
+#### Default Value For `resources`
+```yaml
+resources: {}
+```
+
+#### Example: Resource Limits For Kaniko
+```yaml
+images:
+  backend:
+    image: john/appbackend
+    build:
+      kaniko:
+        resources:
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+```
 
 
 ### `namespace`
