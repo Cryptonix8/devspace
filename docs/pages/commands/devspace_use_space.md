@@ -4,34 +4,23 @@ sidebar_label: devspace use space
 ---
 
 
-Use an existing space for the current configuration
+the "loft" plugin
 
 ## Synopsis
-
 
 ```
 devspace use space [flags]
 ```
 
 ```
-#######################################################
-################ devspace use space ###################
-#######################################################
-Use an existing space for the current configuration
-
-Example:
-devspace use space my-space
-#######################################################
+the "loft" plugin
 ```
 
 
 ## Flags
 
 ```
-      --get-token         Prints the service token to the console
-  -h, --help              help for space
-      --provider string   The cloud provider to use
-      --space-id string   The space id to use
+  -h, --help   help for space
 ```
 
 

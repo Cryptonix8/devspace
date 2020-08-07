@@ -4,15 +4,16 @@ sidebar_label: devspace create
 ---
 
 
-Create spaces in the cloud
+the "loft" plugin
 
 ## Synopsis
 
+```
+devspace create [flags]
+```
 
 ```
-#######################################################
-################## devspace create ####################
-#######################################################
+the "loft" plugin
 ```
 
 

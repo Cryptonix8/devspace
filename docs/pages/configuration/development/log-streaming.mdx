@@ -9,7 +9,7 @@ To control which container logs should be streamed, you can configure the `dev.l
 ```yaml {9-13}
 images:
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
   backend:
     image: john/appbackend
   database:
@@ -36,7 +36,7 @@ By default, DevSpace streams the logs of **all** containers that are created bas
 ```yaml {2,4,35-38}
 images:
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
   backend:
     image: john/appbackend
   database:
@@ -47,7 +47,7 @@ deployments:
     componentChart: true
     values:
       containers:
-      - image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+      - image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
 - name: app-backend
   helm:
     componentChart: true
@@ -77,7 +77,7 @@ dev:
 - The above example defines 3 images and 5 deployments.
 - The `images` option defines that only containers using the `image` value of the images `backend` and `frontend` should be streamed.
 - The result would be that DevSpace streams the logs of:
-  - The container of deployment `app-frontend` because the image is `dscr.io/${DEVSPACE_USERNAME}/appfrontend` = `images.frontend.image`
+  - The container of deployment `app-frontend` because the image is `gcr.io/${DEVSPACE_USERNAME}/appfrontend` = `images.frontend.image`
   - Only the first container of deployment `app-backend` because the image is `john/appbackend` = `images.backend.image`
   
 :::note
@@ -97,7 +97,7 @@ showLast: 50
 ```yaml {22}
 images:
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
   backend:
     image: john/appbackend
 deployments:
@@ -106,7 +106,7 @@ deployments:
     componentChart: true
     values:
       containers:
-      - image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+      - image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
 - name: app-backend
   helm:
     componentChart: true
@@ -121,7 +121,7 @@ dev:
 **Explanation:**  
 - The above example defines 2 images and 2 deployments.
 - DevSpace would stream the logs of:
-  - The container of deployment `app-frontend` because the image is `dscr.io/${DEVSPACE_USERNAME}/appfrontend` = `images.frontend.image`
+  - The container of deployment `app-frontend` because the image is `gcr.io/${DEVSPACE_USERNAME}/appfrontend` = `images.frontend.image`
   - Only the first container of deployment `app-backend` because the image is `john/appbackend` = `images.backend.image`
 - For each of the two containers, DevSpace would print the last 200 log lines before starting to stream the logs
 

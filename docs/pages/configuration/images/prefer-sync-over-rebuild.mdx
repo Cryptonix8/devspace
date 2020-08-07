@@ -30,10 +30,10 @@ images:
     image: john/appbackend
     preferSyncOverRebuild: true
   frontend:
-    image: dscr.io/${DEVSPACE_USERNAME}/appfrontend
+    image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
     preferSyncOverRebuild: true
   cache:
-    image: dscr.io/${DEVSPACE_USERNAME}/cache
+    image: gcr.io/${DEVSPACE_USERNAME}/cache
 dev:
   sync:
   - imageName: backend

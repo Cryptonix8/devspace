@@ -4,15 +4,16 @@ sidebar_label: devspace connect
 ---
 
 
-Connect an external cluster to devspace cloud
+the "loft" plugin
 
 ## Synopsis
 
+```
+devspace connect [flags]
+```
 
 ```
-#######################################################
-################# devspace connect ####################
-#######################################################
+the "loft" plugin
 ```
 
 

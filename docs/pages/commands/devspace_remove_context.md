@@ -21,7 +21,6 @@ Removes a kubectl-context
 
 Example:
 devspace remove context myspace
-devspace remove context --all-spaces
 #######################################################
 ```
 
@@ -29,9 +28,7 @@ devspace remove context --all-spaces
 ## Flags
 
 ```
-      --all-spaces        Remove all kubectl contexts belonging to Spaces
-  -h, --help              help for context
-      --provider string   The cloud provider to use
+  -h, --help   help for context
 ```
 
 

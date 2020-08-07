@@ -4,33 +4,23 @@ sidebar_label: devspace list clusters
 ---
 
 
-Lists all connected clusters
+the "loft" plugin
 
 ## Synopsis
-
 
 ```
 devspace list clusters [flags]
 ```
 
 ```
-#######################################################
-############## devspace list clusters #################
-#######################################################
-List all connected user clusters
-
-Example:
-devspace list clusters
-#######################################################
+the "loft" plugin
 ```
 
 
 ## Flags
 
 ```
-      --all               Show all available clusters including hosted DevSpace cloud clusters
-  -h, --help              help for clusters
-      --provider string   Cloud Provider to use
+  -h, --help   help for clusters
 ```
 
 

@@ -4,35 +4,23 @@ sidebar_label: devspace login
 ---
 
 
-Log into DevSpace Cloud
+the "loft" plugin
 
 ## Synopsis
-
 
 ```
 devspace login [flags]
 ```
 
 ```
-#######################################################
-################### devspace login ####################
-#######################################################
-If no --key is supplied the browser will be opened 
-and the login page is shown
-
-Example:
-devspace login
-devspace login --key myaccesskey
-#######################################################
+the "loft" plugin
 ```
 
 
 ## Flags
 
 ```
-  -h, --help              help for login
-      --key string        Access key to use
-      --provider string   Provider to use
+  -h, --help   help for login
 ```
 
 
