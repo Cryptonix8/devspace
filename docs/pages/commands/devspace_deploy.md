@@ -40,6 +40,7 @@ devspace deploy --kube-context=deploy-context
       --restore-vars           If true will restore the variables from kubernetes before loading the config
       --save-vars              If true will save the variables to kubernetes after loading the config
       --skip-build             Skips building of images
+      --skip-deploy            Skips deploying and only builds images
       --skip-push              Skips image pushing, useful for minikube deployment
       --timeout int            Timeout until deploy should stop waiting (default 120)
       --vars-secret string     The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
