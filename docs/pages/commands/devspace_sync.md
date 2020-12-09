@@ -32,7 +32,7 @@ devspace sync --container-path=/my-path
 ## Flags
 
 ```
-  -c, --container string           Container name within pod where to execute command
+  -c, --container string           Container name within pod where to sync to
       --container-path string      Container path to use (Default is working directory)
       --download-on-initial-sync   DEPRECATED: Downloads all locally non existing remote files in the beginning (default true)
       --download-only              If set DevSpace will only download files
@@ -43,7 +43,7 @@ devspace sync --container-path=/my-path
       --local-path string          Local path to use (Default is current directory
       --no-watch                   Synchronizes local and remote and then stops
       --pick                       Select a pod
-      --pod string                 Pod to open a shell to
+      --pod string                 Pod to sync to
       --upload-only                If set DevSpace will only upload files
       --verbose                    Shows every file that is synced
 ```

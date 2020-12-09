@@ -29,7 +29,11 @@ devspace restart -n my-namespace
 ## Flags
 
 ```
-  -h, --help   help for restart
+  -c, --container string        Container name within pod to restart
+  -h, --help                    help for restart
+  -l, --label-selector string   Comma separated key=value selector list (e.g. release=test)
+      --pick                    Select a pod
+      --pod string              Pod to restart
 ```
 
 
