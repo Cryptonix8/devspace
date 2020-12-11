@@ -145,10 +145,6 @@ The image `backend` would be built using kaniko and the flags `--cache-dir=/tmp 
 ### `image`
 The `image` option expects a string stating the image that should be used for the kaniko container within the build pod.
 
-:::warning
-This option should only be set to `true` for testing purposes.
-:::
-
 #### Default Value For `image`
 ```yaml
 image: gcr.io/kaniko-project/executor:v0.17.1
@@ -164,6 +160,8 @@ images:
         image: gcr.io/kaniko-project/executor:v0.19.0
 ```
 
+### `initImage`
+The `initImage` option expects a string stating the image that should be used for the init kaniko container within the build pod. (default is `alpine`)
 
 ### `pullSecret`
 The `pullSecret` option expects a string with the name of a Kubernetes secret which is used by kaniko as pull/push secret (e.g. for pulling the base image defined in the `FROM` statement of the Dockerfile and for pushing the newly built image after the kaniko build process).
@@ -303,7 +301,13 @@ images:
 **Explanation:**  
 The image `backend` would be built using kaniko and the build pod started to run the kaniko build process would be created within the namespace `build-namespace` within the cluster that the current kube-context points to.
 
+### `serviceAccount`
 
+The service account to use for the build pod.
+
+### `nodeSelector`
+
+A key value map of the node selector to use for the build pod.
 
 <br />
 

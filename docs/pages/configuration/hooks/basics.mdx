@@ -36,7 +36,30 @@ This tells DevSpace to execute the command `echo before image building` before a
 If any hook returns a non zero exit code, DevSpace will abort and print an error message.
 :::
 
-## Execute hooks only on a certain operating system
+## Execute hooks if an error occured
+
+DevSpace allows you to execute hooks after certain steps have failed:
+- **pull secret creation**: Will be executed if creating image pull secrets fails. Value: `when.onError.pullSecrets: all`
+- **dependency deployment**: Will be executed if deploying any dependencies fail. Value: `when.onError.dependencies: all`
+- **image building**: Will be executed if building any images fails. Value: `when.onError.images: all`
+- **deploying**: Will be executed if any deployment fails. Value: `when.onError.deployments: all`
+- **certain deployment**: Will be executed if a certain deployment fails.  Value: `when.onError.deployments: my-deployment`
+
+The actual error will be passed to the hook via the environment variable `DEVSPACE_HOOK_ERROR`. For example:
+```yaml
+# This will print the error to the console that has occured during a deployment
+hooks:
+- command: "sh"
+  os: linux,darwin
+  args: 
+  - -c
+  - 'echo "The following error has occured: $DEVSPACE_HOOK_ERROR"'
+  when:
+    onError:
+      deployments: all
+```
+
+## Execute hooks only on certain operating systems
 
 Hooks can be executed only on certain operating systems:
 
@@ -58,3 +81,10 @@ hooks:
       images: all
 ```
 
+## Hook Context Information
+
+DevSpace passes certain environment variables to the hook execution:
+- **DEVSPACE_HOOK_KUBE_CONTEXT**: the name of the kube context that was used
+- **DEVSPACE_HOOK_KUBE_NAMESPACE**: the name of the kube namespace that was used
+- **DEVSPACE_HOOK_OS_ARGS**: json encoded os.Args that were used to call devspace
+- **DEVSPACE_HOOK_ERROR**: if an error has occured contains the error string (only for onError hooks)
