@@ -36,7 +36,7 @@ devspace logs --namespace=mynamespace
       --image string            Image is the config name of an image to select in the devspace config (e.g. 'default'), it is NOT a docker image like myuser/myimage
   -l, --label-selector string   Comma separated key=value selector list (e.g. release=test)
       --lines int               Max amount of lines to print from the last log (default 200)
-      --pick                    Select a pod
+      --pick                    Select a pod (default true)
       --pod string              Pod to print the logs of
 ```
 
