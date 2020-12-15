@@ -26,7 +26,6 @@ Starts your project in development mode:
 
 Open terminal instead of logs:
 - Use "devspace dev -t" for opening a terminal
-- Use "devspace dev -i" for opening a terminal and overriding container entrypoint with sleep command
 #######################################################
 ```
 

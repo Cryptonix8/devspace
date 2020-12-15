@@ -63,6 +63,15 @@ deployments:
       name: chart-name
       repo: https://my-charts.company.tld/
     values:
+      # If registry.url/repo/image was found under images as well, will be 
+      # rewritten to registry.url/repo/image:generated_tag
+      imageWithTag: registry.url/repo/image
+      # If registry.url/repo/image was found under images as well, will be
+      # rewritten to registry.url/repo/image
+      imageWithoutTag: image(registry.url/repo/image)
+      # If registry.url/repo/image was found under images as well, will be
+      # rewritten to generated_tag
+      onlyTag: tag(registry.url/repo/image)
       ingress:
         enabled: true
 ```
@@ -77,6 +86,15 @@ deployments:
     chart:
       name: ./path/to/chart
     values:
+      # If registry.url/repo/image was found under images as well, will be
+      # rewritten to registry.url/repo/image:generated_tag
+      imageWithTag: registry.url/repo/image
+      # If registry.url/repo/image was found under images as well, will be
+      # rewritten to registry.url/repo/image
+      imageWithoutTag: image(registry.url/repo/image)
+      # If registry.url/repo/image was found under images as well, will be
+      # rewritten to generated_tag
+      onlyTag: tag(registry.url/repo/image)
       ingress:
         enabled: true
 ```
@@ -266,6 +284,11 @@ helm install database stable/mysql -f mysql/values.yaml -f mysql/values.producti
 The `replaceImageTags` option expects a boolean stating if DevSpace should do [Image Tag Replacement](../../configuration/deployments/basics.mdx#3-tag-replacement).
 
 By default, DevSpace searches all your values (specified via `values` or `valuesFiles`) for images that are defined in the `images` section of the `devspace.yaml`. If DevSpace finds an image, it replaces or appends the image tag with the tag it created during the image building process. Image tag replacement makes sure that your application will always be started with the most up-to-date image that DevSpace has built for you.
+
+DevSpace will replace the following things:
+- **registry.url/repo/name** that corresponds to a `images.*.image`, will be rewritten to `registry.url/repo/name:generated_tag`
+- **image(registry.url/repo/name)** that corresponds to a `images.*.image`, will be rewritten to `registry.url/repo/name`
+- **tag(registry.url/repo/name)** that corresponds to a `images.*.image`, will be rewritten to `generated_tag`
 
 :::info In-Memory Tag Replacement
 Tag replacement takes place **in-memory** and is **not** writing anything to the filesystem, i.e. it will **never** change any of your configuration files.

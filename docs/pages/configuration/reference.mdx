@@ -48,6 +48,7 @@ docker:                             # struct   | Options for building images wit
   skipPush: false                   # bool     | Skip pushing image to registry, enabled automatically for minikube and docker-desktop (Default: false)
   disableFallback: false            # bool     | Disable using kaniko as fallback when Docker is not installed (Default: false)
   useBuildKit: true                 # bool     | Enable BuildKit for Docker build process (default: false)
+  useCli: false                     # bool     | If true will use the docker cli for building    
   args:                             # []string | Additional arguments that should be used for executing the docker cli
   - --any-flag    
   options: ...                      # struct   | Set general build options
@@ -57,6 +58,8 @@ docker:                             # struct   | Options for building images wit
 ```yaml
 kaniko:                             # struct   | Options for building images with kaniko
   cache: true                       # bool     | Use caching for kaniko build process
+  annotations: {}                   # map      | Extra annotations for the kaniko build pod
+  labels: {}                        # map      | Extra labels for the kaniko build pod
   snapshotMode: "time"              # string   | Type of snapshotMode for kaniko build process (compresses layers)
   insecure: false                   # bool     | Allow working with an insecure registry by not validating the SSL certificate (Default: false)
   args: []                          # string[] | Array of args for kaniko build command
@@ -275,6 +278,12 @@ logs:                               # struct   | Options for multi-container log
   disabled: false                   # bool     | Disable log streaming in development mode (Default: false)
   showLast: 200                     # int      | Number of last log lines to show before starting stream (Default: 50)
   images: []                        # string[] | Array of image names referencing images defined in `images` for selecting containers for log streaming
+  sync: true                        # bool     | If the sync log should be merged with container and pod logs
+  selectors:                        # struct[] | An array of additional label selectors to select pods to stream logs from
+  - labelSelector:            
+      other: label
+    namespace: optional
+    containerName: optional 
 ```
 [Learn more about configuring multi-container log streaming.](../configuration/development/log-streaming.mdx)
 

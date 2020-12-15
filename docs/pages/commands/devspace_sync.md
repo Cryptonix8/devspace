@@ -42,7 +42,7 @@ devspace sync --container-path=/my-path
   -l, --label-selector string      Comma separated key=value selector list (e.g. release=test)
       --local-path string          Local path to use (Default is current directory
       --no-watch                   Synchronizes local and remote and then stops
-      --pick                       Select a pod
+      --pick                       Select a pod (default true)
       --pod string                 Pod to sync to
       --upload-only                If set DevSpace will only upload files
       --verbose                    Shows every file that is synced

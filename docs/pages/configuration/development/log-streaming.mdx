@@ -6,7 +6,7 @@ sidebar_label: logs
 By default, DevSpace streams the logs of all containers that use one of the images defined in the `images` section of the `devspace.yaml`.
 
 To control which container logs should be streamed, you can configure the `dev.logs` section in the `devspace.yaml`.
-```yaml {9-13}
+```yaml {9-17}
 images:
   frontend:
     image: gcr.io/${DEVSPACE_USERNAME}/appfrontend
@@ -17,11 +17,16 @@ images:
 dev:
   logs:
     showLast: 200
+    # To display the sync log as well
+    sync: true
     images:
     - backend
     - frontend
+    # Other label selectors to forward logs from
+    selectors: ...
 ```
 
+DevSpace will continously check what pods match the given selectors and start or end log streaming accordingly.
 
 ## Configuration
 
@@ -84,6 +89,26 @@ dev:
 The **second** container of deployment `app-backend` would **not** be streamed in this example.
 :::
 
+
+### `selectors`
+
+Besides `images`, DevSpaces allows log streaming from other pods and containers as well. You can configure them under the option `selectors`.
+
+```yaml
+dev:
+  logs:
+    selectors:
+    # Selects all pods with the given label selectors and streams the logs to the console
+    - labelSelector:
+        abc: def
+      containerName: optional
+      namespace: optional
+    - labelSelector:
+        other: selector   
+```
+
+### `sync`
+The `sync` option expects an boolean which defines if the sync log should be merged with the pod and container logs. By default this option is true.
 
 ### `showLast`
 The `showLast` option expects an integer which defines how many log lines DevSpace will print for each container before starting to stream the container's logs in real-time.

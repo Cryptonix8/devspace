@@ -27,6 +27,8 @@ This tells DevSpace to execute the command `echo before image building` before a
 - **after dependency deployment**: Will be executed after dependencies have been successfully deployed. Value: `when.after.dependencies: all`
 - **before image building**: Will be executed before building any images. Value: `when.before.images: all`
 - **after image building**: Will be executed after images have been successfully built. Value: `when.after.images: all`
+- **before certain image building**: Will be executed before a certain image is built.  Value: `when.before.images: my-image`
+- **after certain image building**: Will be executed after a certain image is built.  Value: `when.after.images: my-image`
 - **before deploying**: Will be executed before any deployment is deployed. Value: `when.before.deployments: all`
 - **after deploying**: Will be executed after all deployments are deployed. Value: `when.after.deployments: all`
 - **before certain deployment**: Will be executed before a certain deployment is deployed.  Value: `when.before.deployments: my-deployment`
@@ -57,6 +59,82 @@ hooks:
   when:
     onError:
       deployments: all
+```
+
+## Execute hooks in a container
+
+DevSpace allows you to execute commands directly in a container instead of the local system. You can specify this in the `where` section of the hook:
+
+```yaml
+...
+hooks:
+- command: "echo"
+  args: ["Hello from within the container!"]
+  where: 
+    container:
+      imageName: default
+      # Or select via labelSelector etc.
+      # labelSelector: ...
+      # namespace: ...
+      # containerName: ...
+      # pod: ...
+  when:
+    after:
+      deployments: my-deployment
+...
+```
+
+By default, DevSpace will wait for all pods / containers that were selected with the given selector to come up. As soon as all targets are running, DevSpace will execute the hook and wait for it to finish. You can define if DevSpace should wait and how long it should wait with `wait` and `timeout`:
+
+```yaml
+...
+hooks:
+- command: "echo"
+  args: ["Hello from within the container!"]
+  where: 
+    container:
+      imageName: default
+      # Or select via labelSelector etc.
+      # labelSelector: ...
+      # namespace: ...
+      # containerName: ...
+      # pod: ...
+      wait: true   # This is the default
+      timeout: 300 # Timeout in seconds
+  when:
+    after:
+      deployments: my-deployment
+...
+```
+
+## Execute hooks in the background
+
+By default, DevSpace will wait for a hook to finish and then move on with the pipeline. However, in some cases it might be desired that a hook is executed in the background to speed up a process. You can specify a background hook with the `background` option:
+
+```yaml
+...
+hooks:
+- command: "sh"
+  args: ["-c", "sleep 10 && echo 'Hello, I was run inside the background!'"]
+  background: true
+  when:
+    after:
+      deployments: all
+...
+```
+
+If you do not want to stream the output of the hook to the console, you can also mark the hook as silent, which will prevent any hook output:
+```yaml
+...
+hooks:
+- command: "sh"
+  args: ["-c", "sleep 10 && echo 'Hello, I was run inside the background!'"]
+  background: true
+  silent: true
+  when:
+    after:
+      deployments: all
+...
 ```
 
 ## Execute hooks only on certain operating systems
