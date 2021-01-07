@@ -3,6 +3,8 @@ title: "Profiles: Parents"
 sidebar_label: parents
 ---
 
+import FragmentApplyMultiple from '../../fragments/profiles-apply-multiple.mdx';
+
 The `parents` option is optional and expects the names of other profiles which should be applied before this profile.
 The profiles are applied in the order they are specified. It is also possible to apply profiles from distant `devspace.yaml`s. 
 The kind of profile inheritance that the `parents` option provides can help to reduce redundancy when multiple profiles need to change the config in a similar way.
@@ -98,3 +100,5 @@ profiles:
 ```
 
 Under `source` the same options can be specified as for loading [dependencies](../configuration/dependencies/basics.mdx). 
+
+<FragmentApplyMultiple />

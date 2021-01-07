@@ -20,19 +20,15 @@ hooks:
 For a complete example take a look at [this example project on GitHub](https://github.com/devspace-cloud/devspace/tree/master/examples/hooks).
 :::
 
-This tells DevSpace to execute the command `echo before image building` before any image will be built. You are able to define hooks for the following life cycle events:
-- **before pull secret creation**: Will be executed before creating any image pull secrets. Value: `when.before.pullSecrets: all`
-- **after pull secret creation**: Will be executed after image pull secrets have been successfully created. Value: `when.after.pullSecrets: all`
-- **before dependency deployment**: Will be executed before deploying any dependencies. Value: `when.before.dependencies: all`
-- **after dependency deployment**: Will be executed after dependencies have been successfully deployed. Value: `when.after.dependencies: all`
-- **before image building**: Will be executed before building any images. Value: `when.before.images: all`
-- **after image building**: Will be executed after images have been successfully built. Value: `when.after.images: all`
-- **before certain image building**: Will be executed before a certain image is built.  Value: `when.before.images: my-image`
-- **after certain image building**: Will be executed after a certain image is built.  Value: `when.after.images: my-image`
-- **before deploying**: Will be executed before any deployment is deployed. Value: `when.before.deployments: all`
-- **after deploying**: Will be executed after all deployments are deployed. Value: `when.after.deployments: all`
-- **before certain deployment**: Will be executed before a certain deployment is deployed.  Value: `when.before.deployments: my-deployment`
-- **after certain deployment**: Will be executed after a certain deployment is deployed.  Value: `when.after.deployments: my-deployment`
+This tells DevSpace to execute the command `echo before image building` before any image will be built. You are able to define hooks for the following life cycle events that can be triggered either before (`when.before`) or after (`when.after`) the event:
+- **pull secret creation**: Will be executed before or after creating any image pull secrets. Example: `when.before.pullSecrets: all`
+- **dependency deployment**: Will be executed before or after deploying any dependencies. Example: `when.before.dependencies: all`
+- **image building**: Will be executed before or after building any images. Example: `when.before.images: all`
+- **specific image build**: Will be executed before or after a certain image is built. The hook `when.after.images: my-image` is only executed if the image actually was built and not skipped. Example: `when.before.images: my-image`
+- **deploying**: Will be executed before or after any deployment is deployed. Example: `when.before.deployments: all`
+- **specific deployment**: Will be executed before or after a certain deployment is deployed. The hook `when.after.deployments: my-deployment` is only executed if the deployment was actually deployed and not skipped. Example: `when.before.deployments: my-deployment`
+- **deployment purging**: Will be executed before or after any deployment is purged. Example: `when.before.purgeDeployments: all`
+- **specific deployment purging**: Will be executed before or after a certain deployment is purged. Example: `when.before.purgeDeployments: my-deployment`
 
 :::info Errors in Hooks
 If any hook returns a non zero exit code, DevSpace will abort and print an error message.
@@ -105,6 +101,33 @@ hooks:
     after:
       deployments: my-deployment
 ...
+```
+
+## Upload or Download files from a container
+
+Hooks can be used to upload or download files from a container. In the background, DevSpace will basically do a `kubectl cp` to the specified container. Example:
+```yaml
+hooks:
+# Upload the complete local bin folder to the container path ./bin
+- upload:
+    localPath: bin
+    containerPath: bin
+  where:
+    container:
+      imageName: default
+  when:
+    after:
+      deployments: deployment-1
+# Download a single file from the container to the local path
+- download:
+    localPath: build/artifact.jar
+    containerPath: /abs/path/build/artifact-test.jar
+  where:
+    container:
+      imageName: java
+  when:
+    after:
+      deployments: deployment-2
 ```
 
 ## Execute hooks in the background
