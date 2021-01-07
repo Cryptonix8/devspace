@@ -40,21 +40,26 @@ devspace enter bash -l release=test
       --pick                    Select a pod / container if multiple are found (default true)
       --pod string              Pod to open a shell to
       --wait                    Wait for the pod(s) to start if they are not running
+      --workdir string          The working directory where to open the terminal or execute the command
 ```
 
 
 ## Global & Inherited Flags
 
 ```
-      --config string         The devspace config file to use
-      --debug                 Prints the stack trace if an error occurs
-      --kube-context string   The kubernetes context to use
-  -n, --namespace string      The kubernetes namespace to use
-      --no-warn               If true does not show any warning when deploying into a different namespace or kube-context than before
-  -p, --profile string        The devspace profile to use (if there is any)
-      --profile-refresh       If true will pull and re-download profile parent sources
-      --silent                Run in silent mode and prevents any devspace log output except panics & fatals
-  -s, --switch-context        Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
-      --var strings           Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
+      --config string            The devspace config file to use
+      --debug                    Prints the stack trace if an error occurs
+      --kube-context string      The kubernetes context to use
+  -n, --namespace string         The kubernetes namespace to use
+      --no-warn                  If true does not show any warning when deploying into a different namespace or kube-context than before
+  -p, --profile string           The devspace profile to use (if there is any)
+      --profile-parent strings   One or more profiles that should be applied before the specified profile (e.g. devspace dev --profile-parent=base1 --profile-parent=base2 --profile=my-profile)
+      --profile-refresh          If true will pull and re-download profile parent sources
+      --restore-vars             If true will restore the variables from kubernetes before loading the config
+      --save-vars                If true will save the variables to kubernetes after loading the config
+      --silent                   Run in silent mode and prevents any devspace log output except panics & fatals
+  -s, --switch-context           Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
+      --var strings              Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
+      --vars-secret string       The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
 

@@ -309,6 +309,7 @@ interactive:                        # struct   | Options for interactive mode
     containerName: ""               # string   | Container name to use after selecting a pod
     namespace: ""                   # string   | Kubernetes namespace to select pods in
     command: []                     # string[] | Array defining the shell command to start the terminal with (Default: ["sh", "-c", "command -v bash >/dev/null 2>&1 && exec bash || exec sh"])
+    workDir: ""                     # string   | The working directory where to execute the command or open the shell
 ```
 [Learn more about configuring interactive mode.](../configuration/development/interactive-mode.mdx)
 

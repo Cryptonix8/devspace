@@ -45,8 +45,6 @@ Open terminal instead of logs:
       --open                   Open defined URLs in the browser, if defined (default true)
       --portforwarding         Enable port forwarding (default true)
       --print-sync             If enabled will print the sync log to the terminal
-      --restore-vars           If true will restore the variables from kubernetes before loading the config
-      --save-vars              If true will save the variables to kubernetes after loading the config
       --skip-build             Skips building of images
   -x, --skip-pipeline          Skips build & deployment and only starts sync, portforwarding & terminal
       --skip-push              Skips image pushing, useful for minikube deployment
@@ -54,25 +52,29 @@ Open terminal instead of logs:
   -t, --terminal               Open a terminal instead of showing logs
       --timeout int            Timeout until dev should stop waiting and fail (default 120)
       --ui                     Start the ui server (default true)
-      --vars-secret string     The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
       --verbose-dependencies   Deploys the dependencies verbosely
       --verbose-sync           When enabled the sync will log every file change
       --wait                   If true will wait first for pods to be running or fails after given timeout
+      --workdir string         The working directory where to open the terminal or execute the command
 ```
 
 
 ## Global & Inherited Flags
 
 ```
-      --config string         The devspace config file to use
-      --debug                 Prints the stack trace if an error occurs
-      --kube-context string   The kubernetes context to use
-  -n, --namespace string      The kubernetes namespace to use
-      --no-warn               If true does not show any warning when deploying into a different namespace or kube-context than before
-  -p, --profile string        The devspace profile to use (if there is any)
-      --profile-refresh       If true will pull and re-download profile parent sources
-      --silent                Run in silent mode and prevents any devspace log output except panics & fatals
-  -s, --switch-context        Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
-      --var strings           Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
+      --config string            The devspace config file to use
+      --debug                    Prints the stack trace if an error occurs
+      --kube-context string      The kubernetes context to use
+  -n, --namespace string         The kubernetes namespace to use
+      --no-warn                  If true does not show any warning when deploying into a different namespace or kube-context than before
+  -p, --profile string           The devspace profile to use (if there is any)
+      --profile-parent strings   One or more profiles that should be applied before the specified profile (e.g. devspace dev --profile-parent=base1 --profile-parent=base2 --profile=my-profile)
+      --profile-refresh          If true will pull and re-download profile parent sources
+      --restore-vars             If true will restore the variables from kubernetes before loading the config
+      --save-vars                If true will save the variables to kubernetes after loading the config
+      --silent                   Run in silent mode and prevents any devspace log output except panics & fatals
+  -s, --switch-context           Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
+      --var strings              Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
+      --vars-secret string       The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
 
