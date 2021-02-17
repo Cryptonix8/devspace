@@ -32,6 +32,7 @@ Builds all defined images and pushes them
       --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies) (default true)
   -h, --help                   help for build
       --skip-push              Skips image pushing, useful for minikube deployment
+      --skip-push-local-kube   Skips image pushing, if a local kubernetes environment is detected
   -t, --tag strings            Use the given tag for all built images
       --verbose-dependencies   Builds the dependencies verbosely
 ```

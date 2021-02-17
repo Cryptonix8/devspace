@@ -40,6 +40,7 @@ devspace deploy --kube-context=deploy-context
       --skip-build             Skips building of images
       --skip-deploy            Skips deploying and only builds images
       --skip-push              Skips image pushing, useful for minikube deployment
+      --skip-push-local-kube   Skips image pushing, if a local kubernetes environment is detected (default true)
       --timeout int            Timeout until deploy should stop waiting (default 120)
       --verbose-dependencies   Deploys the dependencies verbosely
       --wait                   If true will wait for pods to be running or fails after given timeout
