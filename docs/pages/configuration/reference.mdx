@@ -81,9 +81,12 @@ kaniko:                             # struct   | Options for building images wit
 ```yaml
 custom:                             # struct   | Options for building images with a custom build script
   command: "./scripts/builder"      # string   | Command to be executed for building (e.g. path to build script or executable)
+  commands: []                      # struct[] | An array of objects with keys command and os to exchange the command for a specific os
   args: []                          # string[] | Array of arguments for the custom build command
   appendArgs: []                    # string[] | Args are prepended to the command (before the image tags) and appendArgs are appended
   imageFlag: string                 # string   | Name of the flag that DevSpace uses to pass the image name + tag to the build script
+  imageTagOnly: false               # bool     | If true devspace will only use the image tag as argument
+  skipImageArg: false               # bool     | If true devspace will skip adding image:tag as argument completely
   onChange: []                      # string[] | Array of paths (glob format) to check for file changes to see if image needs to be rebuilt
 ```
 

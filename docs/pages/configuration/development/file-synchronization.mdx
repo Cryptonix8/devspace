@@ -238,6 +238,29 @@ dev:
 - Files in `node_modules/` would only be synchronized from the container to the local filesystem but not the other way around.
 - Files in `tmp/` would only be synchroniyed from the local to the container filesystem but not the other way around.
 
+#### Example: Only Sync Specific Folders
+```yaml {14-20}
+images:
+  backend:
+    image: john/devbackend
+deployments:
+- name: app-backend
+  helm:
+    componentChart: true
+    values:
+      containers:
+      - image: john/devbackend
+dev:
+  sync:
+  - imageName: backend
+    excludePaths:
+    - '**'
+    - '!/my-folder-1/'
+    - '!/my-folder-2/'
+```
+**Explanation:**  
+- All files will be execluded except those in folders `./my-folder-1/` and `./my-folder-2/`
+
 
 ### `downloadExcludePaths`
 The `downloadExcludePaths` option expects an array of strings with paths that should not be synchronized from the remote container filesystem to the local filesystem.

@@ -37,6 +37,7 @@ deployment.
       --skip-build             Skips image building
       --skip-dependencies      Skips rendering the dependencies
       --skip-push              Skips image pushing, useful for minikube deployment
+      --skip-push-local-kube   Skips image pushing, if a local kubernetes environment is detected (default true)
   -t, --tag strings            Use the given tag for all built images
       --verbose-dependencies   Builds the dependencies verbosely
 ```

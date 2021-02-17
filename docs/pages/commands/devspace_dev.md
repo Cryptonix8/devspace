@@ -48,10 +48,12 @@ Open terminal instead of logs:
       --skip-build             Skips building of images
   -x, --skip-pipeline          Skips build & deployment and only starts sync, portforwarding & terminal
       --skip-push              Skips image pushing, useful for minikube deployment
+      --skip-push-local-kube   Skips image pushing, if a local kubernetes environment is detected (default true)
       --sync                   Enable code synchronization (default true)
   -t, --terminal               Open a terminal instead of showing logs
       --timeout int            Timeout until dev should stop waiting and fail (default 120)
       --ui                     Start the ui server (default true)
+      --ui-port int            The port to use when opening the ui server
       --verbose-dependencies   Deploys the dependencies verbosely
       --verbose-sync           When enabled the sync will log every file change
       --wait                   If true will wait first for pods to be running or fails after given timeout
