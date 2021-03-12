@@ -3,7 +3,13 @@ title: Hooks
 sidebar_label: hooks
 ---
 
-DevSpace allows you to define execution of custom commands during certain lifecycle events. This makes it possible to customize the deployment and development process with DevSpace.
+DevSpace allows you to define certain actions that should be executed during the pipeline. This makes it possible to customize the deployment and development process with DevSpace. The following actions can be executed with hooks:
+- Execute a command on the local machine
+- Execute a command in a container
+- Upload a file or folder into a container
+- Download a file or folder from a container
+- Wait for a container to start or terminate
+- Print the logs of container
 
 Hooks can be defined in the `hooks` section of `devspace.yaml`:
 ```yaml
@@ -128,6 +134,83 @@ hooks:
   when:
     after:
       deployments: deployment-2
+```
+
+## Wait for a pod to be running
+
+This hook action can be useful if you want to ensure a certain pod is running before you continue with the pipeline. An example configuration could look like this:
+```yaml
+...
+deployments:
+- name: my-database
+  helm:
+    componentChart: true
+    values:
+      ...
+hooks:
+# This hook will ensure that everytime the deployment
+# my-database is deployed that DevSpace will wait until
+# all pods and containers that match the labelSelector
+# app.kubernetes.io/component: my-database are running
+- wait:
+    # DevSpace will wait for all containers that match the label selector below to become running. 
+    # If there are init containers, make sure to set terminatedWithCode as well.
+    running: true
+    # This can be needed if there are for example init containers
+    # that terminate instead of become running.
+    terminatedWithCode: 0
+  where:
+    container:
+      labelSelector:
+        app.kubernetes.io/component: my-database
+        # You could also select just a specific container with
+        # containerName: database-container
+  when:
+    after:
+      deployments: my-database
+...
+```
+
+## Print the logs of a container 
+
+This action can be useful to print logs of jobs or print the logs of init containers that would not be printed otherwise during `devspace dev`. An example configuration could look like this:
+
+`job.yaml`:
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+  labels:
+    app.kubernetes.io/component: my-job
+spec:
+  restartPolicy: Never
+  containers:
+    - command: ["sh"]
+      args: ["-c", "echo 'Job Start' && sleep 5 && echo 'Doing Things...' && sleep 5 && echo 'Job End'"]
+      image: alpine
+      name: job
+```
+
+`devspace.yaml`:
+```yaml
+version: ...
+deployments:
+- name: my-job
+  kubectl:
+    manifests:
+    - job.yaml
+hooks:
+# This hook will wait until the selected container is either running or already  
+# terminated and then print the logs of it until it terminates.
+- logs: {}
+  where:
+    container:
+      labelSelector:
+        app.kubernetes.io/component: my-job
+  when:
+    after:
+      deployments: my-job
 ```
 
 ## Execute hooks in the background

@@ -38,6 +38,7 @@ devspace logs --namespace=mynamespace
       --lines int               Max amount of lines to print from the last log (default 200)
       --pick                    Select a pod (default true)
       --pod string              Pod to print the logs of
+      --wait                    Wait for the pod(s) to start if they are not running
 ```
 
 
@@ -46,6 +47,7 @@ devspace logs --namespace=mynamespace
 ```
       --config string            The devspace config file to use
       --debug                    Prints the stack trace if an error occurs
+      --inactivity-timeout int   Minutes the current user is inactive (no mouse or keyboard interaction) until DevSpace will exit automatically. 0 to disable (default 180)
       --kube-context string      The kubernetes context to use
   -n, --namespace string         The kubernetes namespace to use
       --no-warn                  If true does not show any warning when deploying into a different namespace or kube-context than before

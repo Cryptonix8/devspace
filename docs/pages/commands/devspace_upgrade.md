@@ -25,7 +25,8 @@ Upgrades the DevSpace CLI to the newest version
 ## Flags
 
 ```
-  -h, --help   help for upgrade
+  -h, --help             help for upgrade
+      --version string   The version to update devspace to. Defaults to the latest stable version available
 ```
 
 
@@ -34,6 +35,7 @@ Upgrades the DevSpace CLI to the newest version
 ```
       --config string            The devspace config file to use
       --debug                    Prints the stack trace if an error occurs
+      --inactivity-timeout int   Minutes the current user is inactive (no mouse or keyboard interaction) until DevSpace will exit automatically. 0 to disable (default 180)
       --kube-context string      The kubernetes context to use
   -n, --namespace string         The kubernetes namespace to use
       --no-warn                  If true does not show any warning when deploying into a different namespace or kube-context than before
