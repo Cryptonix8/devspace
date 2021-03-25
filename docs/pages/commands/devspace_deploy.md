@@ -29,21 +29,22 @@ devspace deploy --kube-context=deploy-context
 ## Flags
 
 ```
-      --allow-cyclic           When enabled allows cyclic dependencies
-      --build-sequential       Builds the images one after another instead of in parallel
-      --dependency strings     Deploys only the specific named dependencies
-      --deployments string     Only deploy a specifc deployment (You can specify multiple deployments comma-separated
-  -b, --force-build            Forces to (re-)build every image
-      --force-dependencies     Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies) (default true)
-  -d, --force-deploy           Forces to (re-)deploy every deployment
-  -h, --help                   help for deploy
-      --skip-build             Skips building of images
-      --skip-deploy            Skips deploying and only builds images
-      --skip-push              Skips image pushing, useful for minikube deployment
-      --skip-push-local-kube   Skips image pushing, if a local kubernetes environment is detected (default true)
-      --timeout int            Timeout until deploy should stop waiting (default 120)
-      --verbose-dependencies   Deploys the dependencies verbosely
-      --wait                   If true will wait for pods to be running or fails after given timeout
+      --allow-cyclic                When enabled allows cyclic dependencies
+      --build-sequential            Builds the images one after another instead of in parallel
+      --dependency strings          Deploys only the specific named dependencies
+      --deployments string          Only deploy a specifc deployment (You can specify multiple deployments comma-separated
+  -b, --force-build                 Forces to (re-)build every image
+      --force-dependencies          Forces to re-evaluate dependencies (use with --force-build --force-deploy to actually force building & deployment of dependencies) (default true)
+  -d, --force-deploy                Forces to (re-)deploy every deployment
+  -h, --help                        help for deploy
+      --max-concurrent-builds int   The maximum number of image builds built in parallel (0 for infinite)
+      --skip-build                  Skips building of images
+      --skip-deploy                 Skips deploying and only builds images
+      --skip-push                   Skips image pushing, useful for minikube deployment
+      --skip-push-local-kube        Skips image pushing, if a local kubernetes environment is detected (default true)
+      --timeout int                 Timeout until deploy should stop waiting (default 120)
+      --verbose-dependencies        Deploys the dependencies verbosely
+      --wait                        If true will wait for pods to be running or fails after given timeout
 ```
 
 
@@ -52,7 +53,7 @@ devspace deploy --kube-context=deploy-context
 ```
       --config string            The devspace config file to use
       --debug                    Prints the stack trace if an error occurs
-      --inactivity-timeout int   Minutes the current user is inactive (no mouse or keyboard interaction) until DevSpace will exit automatically. 0 to disable (default 180)
+      --inactivity-timeout int   Minutes the current user is inactive (no mouse or keyboard interaction) until DevSpace will exit automatically. 0 to disable. Only supported on windows and mac operating systems (default 180)
       --kube-context string      The kubernetes context to use
   -n, --namespace string         The kubernetes namespace to use
       --no-warn                  If true does not show any warning when deploying into a different namespace or kube-context than before
