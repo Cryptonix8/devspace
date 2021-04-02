@@ -147,7 +147,10 @@ func (b *Builder) BuildImage(contextPath, dockerfilePath string, entrypoint []st
 		defer dockerfileCtx.Close()
 	}
 
-	excludes, err := helper.ReadDockerignore(contextDir)
+	// And canonicalize dockerfile name to a platform-independent one
+	authConfigs, _ := dockerclient.GetAllAuthConfigs()
+	relDockerfile = archive.CanonicalTarNameForPath(relDockerfile)
+	excludes, err := helper.ReadDockerignore(contextDir, relDockerfile)
 	if err != nil {
 		return err
 	}
@@ -155,14 +158,6 @@ func (b *Builder) BuildImage(contextPath, dockerfilePath string, entrypoint []st
 	if err := build.ValidateContextDirectory(contextDir, excludes); err != nil {
 		return errors.Errorf("Error checking context: '%s'", err)
 	}
-
-	// And canonicalize dockerfile name to a platform-independent one
-	authConfigs, _ := dockerclient.GetAllAuthConfigs()
-
-	relDockerfile = archive.CanonicalTarNameForPath(relDockerfile)
-
-	excludes = build.TrimBuildFilesFromExcludes(excludes, relDockerfile, false)
-	excludes = append(excludes, ".devspace/")
 
 	buildCtx, err := archive.TarWithOptions(contextDir, &archive.TarOptions{
 		ExcludePatterns: excludes,
