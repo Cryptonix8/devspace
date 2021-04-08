@@ -29,7 +29,8 @@ devspace set var key=value key2=value2
 ## Flags
 
 ```
-  -h, --help   help for var
+  -h, --help        help for var
+      --overwrite   If true will overwrite the variables value even if its set already (default true)
 ```
 
 

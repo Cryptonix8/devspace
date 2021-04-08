@@ -54,6 +54,31 @@ docker:                             # struct   | Options for building images wit
   options: ...                      # struct   | Set general build options
 ```
 
+### `images[*].build.buildKit`
+```yaml
+buildKit:
+  skipPush: false                   # bool     | If this is true, DevSpace will not push any images
+  preferMinikube: true              # bool     | If false, will not try to use the minikube docker daemon to build the image
+  args: []                          # string[] | Additional arguments to call docker buildx build with
+  command: []                       # string[] | Override the base command to create a builder and build images. Defaults to ["docker", "buildx"]
+  options: ...                      # struct   | Set build general build options
+  inCluster:                        # struct   | If specified, DevSpace will use BuildKit to build the image within the Kubernetes cluster
+    name: ""                        # string   | Name is the name of the builder to use. If omitted, DevSpace will try to create
+	                                #          | or reuse a builder in the form devspace-$NAMESPACE
+    namespace: ""                   # string   | Namespace where to create the builder deployment in. Defaults to the current active namespace.
+    rootless: false                 # bool     | If enabled will create a rootless BuildKit deployment.
+    image: ""                       # string   | The docker image to use for the BuildKit deployment
+    nodeSelector: ""                # string   | The node selector to use for the BuildKit deployment
+    createArgs: []                  # string[] | Additional args to create the builder with.
+    noCreate: false                 # bool     | By default, DevSpace will try to create a new builder if it cannot be found.
+	                                #          | If this is true, DevSpace will fail if the specified builder cannot be found.
+    noRecreate: false               # bool     | By default, DevSpace will try to recreate the builder if the builder configuration
+	                                #          | in the devspace.yaml differs from the actual builder configuration. If this is
+	                                #          | true, DevSpace will not try to do that.
+    noLoad: false                   # bool     | If enabled, DevSpace will not try to load the built image into the local docker
+	                                #          | daemon if skip push is defined
+```
+
 ### `images[*].build.kaniko`
 ```yaml
 kaniko:                             # struct   | Options for building images with kaniko
@@ -208,10 +233,15 @@ ports:                              # struct[] | Array of port forwarding settin
 - imageName: someImage              # string   | Name of an image defined in `images` to select pods with
   labelSelector: ...                # struct   | Key Value map of labels and values to select pods with
   namespace: ""                     # string   | Kubernetes namespace to select pods in
+  containerName: ""                 # string   | Name of the container to select (only applies if reverseForward is used)
+  arch: "amd64"                     # string   | Target architecture of the selected container (only applies if reverseForward is used)
   forward:                          # struct[] | Array of ports to be forwarded
   - port: 8080                      # int      | Forward this port on your local computer
     remotePort: 3000                # int      | Forward traffic to this port exposed by the pod/container selected
     bindAddress: ""                 # string   | Address used for binding / use 0.0.0.0 to bind on all interfaces (Default: "localhost" = 127.0.0.1)
+  reverseForward:                   # struct[] | Array of ports to reverse forward
+  - port: 3000                      # int      | Local port that should be accessible remotely
+    remotePort: 8080                # int      | Port in the container where the local port can be accessed
 ```
 [Learn more about configuring port forwarding.](../configuration/development/port-forwarding.mdx)
 
@@ -240,6 +270,7 @@ sync:                               # struct[] | Array of file sync settings for
   initialSyncCompareBy: mtime       # enum     | Specifies how the initialSync determines if a file has changed: mtime / size
   waitInitialSync: false            # bool     | Wait until initial sync is completed before continuing (Default: false)
   throttleChangeDetection: 100      # int      | If greater zero, describes the amount of milliseconds to wait after each checked 100 files on the remote site
+  arch: "amd64"                     # string   | Target architecture of the selected container
   bandwidthLimits:                  # struct   | Bandwidth limits for the synchronization algorithm
     download: 0                     # int64    | Max file download speed in kilobytes / second (e.g. 100 means 100 KB/s)
     upload: 0                       # int64    | Max file upload speed in kilobytes / second (e.g. 100 means 100 KB/s)

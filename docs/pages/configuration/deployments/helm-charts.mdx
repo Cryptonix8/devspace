@@ -208,6 +208,11 @@ Deploying the above example would roughly be equivalent to this command:
 helm install database custom-chart --repo "https://my-repo.tld/"
 ```
 
+### `chart.username`
+The `username` option expects a string that specifies the user that should be used to access `chart.repo`. Will be used as value for the helm flag `--username`
+
+### `chart.password`
+The `password` option expects a string that specifies the password that should be used to access `chart.repo`. Will be used as value for the helm flag `--password`
 
 ## Values
 Helm charts can be configured by overriding the default values of the chart.
