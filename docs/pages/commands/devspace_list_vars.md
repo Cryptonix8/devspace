@@ -26,7 +26,8 @@ values
 ## Flags
 
 ```
-  -h, --help   help for vars
+  -h, --help            help for vars
+  -o, --output string   The output format of the command. Can be either empty, keyvalue or json
 ```
 
 

@@ -17,7 +17,8 @@ Images are configured within the `images` section of the `devspace.yaml`.
   values={[
     { label: 'Docker Hub', value: 'dockerhub', },
     { label: 'Custom Registry', value: 'custom-registry', },
-    { label: 'Custom Tagging', value: 'tagging', },
+    { label: 'Custom Tagging', value: 'tagging', }, 
+    { label: 'BuildKit', value: 'buildkit', },
     { label: 'kaniko', value: 'kaniko', },
     { label: 'Build Command', value: 'custom', },
     { label: 'Disable', value: 'disabled', },
@@ -60,6 +61,22 @@ images:
   database:
     image: image.company.tld/appbackend
 ```
+
+</TabItem>
+<TabItem value="buildkit">
+
+```yaml {4-6}
+images:
+  backend:
+    image: john/appbackend
+    build:
+      buildKit:
+        inCluster: {}
+```
+
+:::info What is BuildKit?
+[BuildKit](https://github.com/moby/buildkit) is an open-source concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit that lets you build images inside containers that run on top of Kubernetes or in your local docker daemon. To force image building using BuildKit, set `build.buildKit: {}`. To tell DevSpace to use in cluster building set `build.buildKit.inCluster: {}` as shown above. Learn more about [configuring BuildKit builds](../../configuration/images/buildkit.mdx).
+:::
 
 </TabItem>
 <TabItem value="kaniko">

@@ -622,7 +622,11 @@ By default, the file synchronization algorithm uses the maximum bandwidth possib
 #### Example
 **See "[Example: Limiting Network Bandwidth](#example-limiting-network-bandwidth)"**
 
+## Container Architecture
 
+### `arch`
+
+Arch specifies which DevSpace helper architecture should be used for the container. Currently valid values are either no value, `amd64` or `arm64`. Depending on this value, DevSpace will inject the DevSpace helper binary with the corresponding architecture suffix.
 
 ## Useful Commands
 

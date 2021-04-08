@@ -52,6 +52,18 @@ If not command for the current operating system can be found under `commands`, t
 
 The command and arguments to execute to retrieve the value of the variable. The captured stdout of the command will be used as variable value. Whitespaces and newlines will be trimmed from the command output.
 
+:::tip
+You can use other variables in the command or args definition as long as they are either a predefined variable or defined before the variable in the `vars` array. For example:
+```yaml
+vars:
+- name: SECRET_NAME
+  source: env
+- name: SECRET_VALUE
+  command: ./retrieve-secret-value.sh
+  args: ["--secret-name=${SECRET_NAME}", "--namespace=${DEVSPACE_NAMESPACE}"]
+```
+:::
+
 ### `commands`
 
 Commands expects an array of objects that define commands for specific operating systems. If no command can be found for the current operating system in `commands`, then `command` will be used as fallback.
