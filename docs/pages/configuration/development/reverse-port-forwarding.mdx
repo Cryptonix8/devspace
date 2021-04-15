@@ -187,3 +187,9 @@ The `bindAddress` option expects a valid IP address that the local port should b
 ```yaml
 bindAddress: "0.0.0.0" # listen on all network interfaces
 ```
+
+## Container Architecture
+
+### `arch`
+
+Arch specifies which DevSpace helper architecture should be used for the container. Currently valid values are either no value, `amd64` or `arm64`. Depending on this value, DevSpace will inject the DevSpace helper binary with the corresponding architecture suffix.
