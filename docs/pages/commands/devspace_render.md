@@ -33,7 +33,6 @@ deployment.
   -b, --force-build                 Forces to build every image
   -h, --help                        help for render
       --max-concurrent-builds int   The maximum number of image builds built in parallel (0 for infinite)
-      --show-logs                   Shows the build logs
       --skip-build                  Skips image building
       --skip-dependencies           Skips rendering the dependencies
       --skip-push                   Skips image pushing, useful for minikube deployment
