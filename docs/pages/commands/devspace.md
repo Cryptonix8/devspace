@@ -19,12 +19,12 @@ DevSpace accelerates developing, deploying and debugging applications with Docke
       --config string                The devspace config file to use
       --debug                        Prints the stack trace if an error occurs
       --disable-profile-activation   If true will ignore all profile activations
-      -h, --help                     help for devspace
+  -h, --help                         help for devspace
       --inactivity-timeout int       Minutes the current user is inactive (no mouse or keyboard interaction) until DevSpace will exit automatically. 0 to disable. Only supported on windows and mac operating systems (default 180)
       --kube-context string          The kubernetes context to use
   -n, --namespace string             The kubernetes namespace to use
       --no-warn                      If true does not show any warning when deploying into a different namespace or kube-context than before
-  -p, --profile string               The devspace profile to use (if there is any)
+  -p, --profile strings              The DevSpace profiles to apply. Multiple profiles are applied in the order they are specified
       --profile-parent strings       One or more profiles that should be applied before the specified profile (e.g. devspace dev --profile-parent=base1 --profile-parent=base2 --profile=my-profile)
       --profile-refresh              If true will pull and re-download profile parent sources
       --restore-vars                 If true will restore the variables from kubernetes before loading the config

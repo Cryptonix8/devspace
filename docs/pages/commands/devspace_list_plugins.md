@@ -41,7 +41,7 @@ devspace list plugins
       --kube-context string          The kubernetes context to use
   -n, --namespace string             The kubernetes namespace to use
       --no-warn                      If true does not show any warning when deploying into a different namespace or kube-context than before
-  -p, --profile string               The devspace profile to use (if there is any)
+  -p, --profile strings              The DevSpace profiles to apply. Multiple profiles are applied in the order they are specified
       --profile-parent strings       One or more profiles that should be applied before the specified profile (e.g. devspace dev --profile-parent=base1 --profile-parent=base2 --profile=my-profile)
       --profile-refresh              If true will pull and re-download profile parent sources
       --restore-vars                 If true will restore the variables from kubernetes before loading the config
@@ -51,3 +51,4 @@ devspace list plugins
       --var strings                  Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
       --vars-secret string           The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
+
