@@ -29,12 +29,13 @@ devspace purge -d my-deployment
 ## Flags
 
 ```
-  -a, --all                    When enabled purges the dependencies as well
-      --dependencies           DEPRECATED: Please use --all instead
-      --dependency strings     Purges only the specific named dependencies
-  -d, --deployments string     The deployment to delete (You can specify multiple deployments comma-separated, e.g. devspace-default,devspace-database etc.)
-  -h, --help                   help for purge
-      --verbose-dependencies   Builds the dependencies verbosely (default true)
+  -a, --all                       When enabled purges the dependencies as well
+      --dependencies              DEPRECATED: Please use --all instead
+      --dependency strings        Purges only the specific named dependencies
+  -d, --deployments string        The deployment to delete (You can specify multiple deployments comma-separated, e.g. devspace-default,devspace-database etc.)
+  -h, --help                      help for purge
+      --skip-dependency strings   Skips the following dependencies from purging
+      --verbose-dependencies      Builds the dependencies verbosely (default true)
 ```
 
 
@@ -48,7 +49,7 @@ devspace purge -d my-deployment
       --kube-context string          The kubernetes context to use
   -n, --namespace string             The kubernetes namespace to use
       --no-warn                      If true does not show any warning when deploying into a different namespace or kube-context than before
-  -p, --profile string               The devspace profile to use (if there is any)
+  -p, --profile strings              The DevSpace profiles to apply. Multiple profiles are applied in the order they are specified
       --profile-parent strings       One or more profiles that should be applied before the specified profile (e.g. devspace dev --profile-parent=base1 --profile-parent=base2 --profile=my-profile)
       --profile-refresh              If true will pull and re-download profile parent sources
       --restore-vars                 If true will restore the variables from kubernetes before loading the config
@@ -58,3 +59,4 @@ devspace purge -d my-deployment
       --var strings                  Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
       --vars-secret string           The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
+

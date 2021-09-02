@@ -34,6 +34,7 @@ Open terminal instead of logs:
 
 ```
       --build-sequential            Builds the images one after another instead of in parallel
+      --dependency strings          Deploys only the specified named dependencies
       --deployments string          Only deploy a specifc deployment (You can specify multiple deployments comma-separated
       --exit-after-deploy           Exits the command after building the images and deploying the project
   -b, --force-build                 Forces to build every image
@@ -46,6 +47,7 @@ Open terminal instead of logs:
       --portforwarding              Enable port forwarding (default true)
       --print-sync                  If enabled will print the sync log to the terminal
       --skip-build                  Skips building of images
+      --skip-dependency strings     Skips the following dependencies for deployment
   -x, --skip-pipeline               Skips build & deployment and only starts sync, portforwarding & terminal
       --skip-push                   Skips image pushing, useful for minikube deployment
       --skip-push-local-kube        Skips image pushing, if a local kubernetes environment is detected (default true)
@@ -71,7 +73,7 @@ Open terminal instead of logs:
       --kube-context string          The kubernetes context to use
   -n, --namespace string             The kubernetes namespace to use
       --no-warn                      If true does not show any warning when deploying into a different namespace or kube-context than before
-  -p, --profile string               The devspace profile to use (if there is any)
+  -p, --profile strings              The DevSpace profiles to apply. Multiple profiles are applied in the order they are specified
       --profile-parent strings       One or more profiles that should be applied before the specified profile (e.g. devspace dev --profile-parent=base1 --profile-parent=base2 --profile=my-profile)
       --profile-refresh              If true will pull and re-download profile parent sources
       --restore-vars                 If true will restore the variables from kubernetes before loading the config
@@ -81,3 +83,4 @@ Open terminal instead of logs:
       --var strings                  Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
       --vars-secret string           The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
+
