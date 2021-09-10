@@ -26,6 +26,8 @@ devspace enter bash
 devspace enter -c my-container
 devspace enter bash -n my-namespace
 devspace enter bash -l release=test
+devspace enter bash --image-selector nginx:latest
+devspace enter bash --image-selector "image(app):tag(app)"
 #######################################################
 ```
 
@@ -36,6 +38,7 @@ devspace enter bash -l release=test
   -c, --container string        Container name within pod where to execute command
   -h, --help                    help for enter
       --image string            Image is the config name of an image to select in the devspace config (e.g. 'default'), it is NOT a docker image like myuser/myimage
+      --image-selector string   The image to search a pod for (e.g. nginx, nginx:latest, image(app), nginx:tag(app))
   -l, --label-selector string   Comma separated key=value selector list (e.g. release=test)
       --pick                    Select a pod / container if multiple are found (default true)
       --pod string              Pod to open a shell to

@@ -21,11 +21,10 @@ hooks:
       images: all
 # Execute the hook in a golang shell (cross operating system compatible)
 - command: |
-    echo Hello
-    echo World
+    echo Built Image image(image-1):tag(image-1)
   when:
-    before:
-      images: image-1,image-2
+    after:
+      images: image-1
 # Execute the hook directly on the system (echo binary must exist)
 - command: "echo"
   args: ["before image building"]
