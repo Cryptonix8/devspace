@@ -34,6 +34,7 @@ devspace logs --namespace=mynamespace
   -f, --follow                  Attach to logs afterwards
   -h, --help                    help for logs
       --image string            Image is the config name of an image to select in the devspace config (e.g. 'default'), it is NOT a docker image like myuser/myimage
+      --image-selector string   The image to search a pod for (e.g. nginx, nginx:latest, image(app), nginx:tag(app))
   -l, --label-selector string   Comma separated key=value selector list (e.g. release=test)
       --lines int               Max amount of lines to print from the last log (default 200)
       --pick                    Select a pod (default true)
