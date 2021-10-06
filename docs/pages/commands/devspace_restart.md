@@ -32,6 +32,7 @@ devspace restart -n my-namespace
   -c, --container string        Container name within pod to restart
   -h, --help                    help for restart
   -l, --label-selector string   Comma separated key=value selector list (e.g. release=test)
+      --name string             The sync path name to restart
       --pick                    Select a pod (default true)
       --pod string              Pod to restart
 ```
