@@ -29,7 +29,7 @@ devspace purge -d my-deployment
 ## Flags
 
 ```
-  -a, --all                       When enabled purges the dependencies as well
+  -a, --all                       When enabled purges the dependencies as well (default true)
       --dependencies              DEPRECATED: Please use --all instead
       --dependency strings        Purges only the specific named dependencies
   -d, --deployments string        The deployment to delete (You can specify multiple deployments comma-separated, e.g. devspace-default,devspace-database etc.)
@@ -55,7 +55,7 @@ devspace purge -d my-deployment
       --restore-vars                 If true will restore the variables from kubernetes before loading the config
       --save-vars                    If true will save the variables to kubernetes after loading the config
       --silent                       Run in silent mode and prevents any devspace log output except panics & fatals
-  -s, --switch-context               Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
+  -s, --switch-context               DEPRECATED: Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
       --var strings                  Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
       --vars-secret string           The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
