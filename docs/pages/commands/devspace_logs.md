@@ -34,7 +34,7 @@ devspace logs --namespace=mynamespace
   -f, --follow                  Attach to logs afterwards
   -h, --help                    help for logs
       --image string            Image is the config name of an image to select in the devspace config (e.g. 'default'), it is NOT a docker image like myuser/myimage
-      --image-selector string   The image to search a pod for (e.g. nginx, nginx:latest, image(app), nginx:tag(app))
+      --image-selector string   The image to search a pod for (e.g. nginx, nginx:latest, ${runtime.images.app}, nginx:${runtime.images.app.tag})
   -l, --label-selector string   Comma separated key=value selector list (e.g. release=test)
       --lines int               Max amount of lines to print from the last log (default 200)
       --pick                    Select a pod (default true)
@@ -59,7 +59,7 @@ devspace logs --namespace=mynamespace
       --restore-vars                 If true will restore the variables from kubernetes before loading the config
       --save-vars                    If true will save the variables to kubernetes after loading the config
       --silent                       Run in silent mode and prevents any devspace log output except panics & fatals
-  -s, --switch-context               Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
+  -s, --switch-context               DEPRECATED: Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
       --var strings                  Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
       --vars-secret string           The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```

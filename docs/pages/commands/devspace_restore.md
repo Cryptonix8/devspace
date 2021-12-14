@@ -39,7 +39,7 @@ Restore configuration
       --restore-vars                 If true will restore the variables from kubernetes before loading the config
       --save-vars                    If true will save the variables to kubernetes after loading the config
       --silent                       Run in silent mode and prevents any devspace log output except panics & fatals
-  -s, --switch-context               Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
+  -s, --switch-context               DEPRECATED: Switches and uses the last kube context and namespace that was used to deploy the DevSpace project
       --var strings                  Variables to override during execution (e.g. --var=MYVAR=MYVALUE)
       --vars-secret string           The secret to restore/save the variables from/to, if --restore-vars or --save-vars is enabled (default "devspace-vars")
 ```
