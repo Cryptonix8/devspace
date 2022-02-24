@@ -7,7 +7,7 @@ import (
 )
 
 // Version is the current api version
-const Version string = "v1beta11"
+const Version string = "v2beta1"
 
 // GetVersion returns the version
 func (c *Config) GetVersion() string {
@@ -71,7 +71,7 @@ type Config struct {
 	Name string `yaml:"name"`
 
 	// Pipelines are the pipelines to execute
-	Pipelines map[string]Pipeline `yaml:"pipeline,omitempty" json:"pipeline,omitempty"`
+	Pipelines map[string]*Pipeline `yaml:"pipeline,omitempty" json:"pipeline,omitempty"`
 
 	// Require defines what DevSpace, plugins and command versions are needed to use this config
 	Require RequireConfig `yaml:"require,omitempty" json:"require,omitempty"`
@@ -91,6 +91,9 @@ type Config struct {
 
 	// Dev holds development configuration for the 'devspace dev' command.
 	Dev map[string]*DevPod `yaml:"dev,omitempty" json:"dev,omitempty"`
+
+	// Open holds the open config for urls
+	Open []*OpenConfig `yaml:"open,omitempty" json:"open,omitempty"`
 
 	// Hooks are actions that are executed at certain points within the pipeline. Hooks are ordered and are executed
 	// in the order they are specified.
@@ -730,14 +733,7 @@ type KubectlConfig struct {
 	CmdPath          string   `yaml:"cmdPath,omitempty" json:"cmdPath,omitempty"`
 }
 
-// DevConfig defines the devspace deployment
-type DevConfig struct {
-	Open       []*OpenConfig     `yaml:"open,omitempty" json:"open,omitempty"`
-	AutoReload *AutoReloadConfig `yaml:"autoReload,omitempty" json:"autoReload,omitempty"`
-}
-
 type DevPod struct {
-	Name          string            `yaml:"name,omitempty" json:"name,omitempty"`
 	ImageSelector string            `yaml:"imageSelector,omitempty" json:"imageSelector,omitempty"`
 	LabelSelector map[string]string `yaml:"labelSelector,omitempty" json:"labelSelector,omitempty"`
 	Namespace     string            `yaml:"namespace,omitempty" json:"namespace,omitempty"`
@@ -782,11 +778,10 @@ type PersistenceOptions struct {
 }
 
 type PersistentPath struct {
-	Path          string `yaml:"path,omitempty" json:"path,omitempty"`
-	ContainerName string `yaml:"containerName,omitempty" json:"containerName,omitempty"`
-	VolumePath    string `yaml:"volumePath,omitempty" json:"volumePath,omitempty"`
-	ReadOnly      bool   `yaml:"readOnly,omitempty" json:"readOnly,omitempty"`
-	SkipPopulate  bool   `yaml:"skipPopulate,omitempty" json:"skipPopulate,omitempty"`
+	Path         string `yaml:"path,omitempty" json:"path,omitempty"`
+	VolumePath   string `yaml:"volumePath,omitempty" json:"volumePath,omitempty"`
+	ReadOnly     bool   `yaml:"readOnly,omitempty" json:"readOnly,omitempty"`
+	SkipPopulate bool   `yaml:"skipPopulate,omitempty" json:"skipPopulate,omitempty"`
 
 	InitContainer *PersistentPathInitContainer `yaml:"initContainer,omitempty" json:"initContainer,omitempty"`
 }
@@ -829,9 +824,6 @@ type SyncConfig struct {
 
 	WaitInitialSync *bool            `yaml:"waitInitialSync,omitempty" json:"waitInitialSync,omitempty"`
 	BandwidthLimits *BandwidthLimits `yaml:"bandwidthLimits,omitempty" json:"bandwidthLimits,omitempty"`
-
-	// If greater zero, describes the amount of milliseconds to wait after each checked 100 files
-	ThrottleChangeDetection *int64 `yaml:"throttleChangeDetection,omitempty" json:"throttleChangeDetection,omitempty"`
 
 	OnUpload   *SyncOnUpload   `yaml:"onUpload,omitempty" json:"onUpload,omitempty"`
 	OnDownload *SyncOnDownload `yaml:"onDownload,omitempty" json:"onDownload,omitempty"`
@@ -970,14 +962,12 @@ type DependencyConfig struct {
 	Disabled                 bool            `yaml:"disabled,omitempty" json:"disabled,omitempty"`
 	Profile                  string          `yaml:"profile,omitempty" json:"profile,omitempty"`
 	Profiles                 []string        `yaml:"profiles,omitempty" json:"profiles,omitempty"`
-	ProfileParents           []string        `yaml:"profileParents,omitempty" json:"profileParents,omitempty"`
 	DisableProfileActivation bool            `yaml:"disableProfileActivation,omitempty" json:"disableProfileActivation,omitempty"`
 	Vars                     []DependencyVar `yaml:"vars,omitempty" json:"vars,omitempty"`
 	OverwriteVars            bool            `yaml:"overwriteVars,omitempty" json:"overwriteVars,omitempty"`
 	SkipBuild                bool            `yaml:"skipBuild,omitempty" json:"skipBuild,omitempty"`
 	IgnoreDependencies       bool            `yaml:"ignoreDependencies,omitempty" json:"ignoreDependencies,omitempty"`
 	Namespace                string          `yaml:"namespace,omitempty" json:"namespace,omitempty"`
-	Dev                      *DependencyDev  `yaml:"dev,omitempty" json:"dev,omitempty"`
 }
 
 // DependencyDev specifies which parts of the dependency dev config should
