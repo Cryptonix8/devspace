@@ -1,16 +1,24 @@
 version: v2beta1
 name: pipelines
 
+dependencies:
+  dep2:
+    source:
+      path: dep2.yaml
+
 pipelines:
   helper:
     steps:
       - run: |-
-          echo "Hello World!"
+          sleep 10
   dev:
     steps:
       - run: |-
-          export TEST=$(run_pipelines helper)
-          echo $TEST > swag.txt
+          sleep 30
+          #run_dependency_pipelines --all --pipeline dev
+          
+          #export TEST=$(run_pipelines helper)
+          #echo $TEST > swag.txt
           
           #build_images test --set image=${IMAGE}
           
