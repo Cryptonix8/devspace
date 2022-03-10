@@ -4,7 +4,7 @@ import (
 	"mvdan.cc/sh/v3/interp"
 )
 
-func IsEqual(ctx *interp.HandlerContext, args []string) error {
+func IsEqual(args []string) error {
 	if len(args) != 2 {
 		return interp.NewExitStatus(1)
 	}
