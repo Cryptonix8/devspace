@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"strings"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -170,6 +171,7 @@ func (s *Server) handlePTY(sess ssh.Session, ptyReq ssh.Pty, winCh <-chan ssh.Wi
 	if err != nil {
 		return errors.Wrap(err, "start pty")
 	}
+	defer f.Close()
 
 	go func() {
 		for win := range winCh {
@@ -200,8 +202,11 @@ func (s *Server) handlePTY(sess ssh.Session, ptyReq ssh.Pty, winCh <-chan ssh.Wi
 		return errors.Wrap(err, "waiting for command")
 	}
 
-	<-stdinDoneChan
-	<-stdoutDoneChan
+	select {
+	case <-stdinDoneChan:
+	case <-stdoutDoneChan:
+	case <-time.After(time.Second):
+	}
 	return nil
 }
 
