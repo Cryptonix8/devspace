@@ -1,4 +1,5 @@
 version: v2beta1
+name: ssh-simple
 vars:
   IMAGE: alpine
 deployments:
