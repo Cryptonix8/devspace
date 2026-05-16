@@ -61,7 +61,7 @@
     "webpack": "5.104.1",
     "webpack-dev-server": "4.15.2",
     "webpack-manifest-plugin": "6.0.1",
-    "whatwg-fetch": "2.0.3",
+    "whatwg-fetch": "3.6.20",
     "workbox-webpack-plugin": "^7.3.0",
     "xterm": "4.1.0"
   },
