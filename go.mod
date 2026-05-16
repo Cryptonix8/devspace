@@ -33,7 +33,7 @@ require (
 	github.com/loft-sh/go-github-selfupdate v1.0.0
 	github.com/loft-sh/notify v0.0.0-20210827094439-0720dcc7feee
 	github.com/loft-sh/programming-language-detection v0.0.5
-	github.com/loft-sh/utils v0.0.16
+	github.com/loft-sh/utils v0.0.30
 	github.com/mgutz/ansi v0.0.0-20170206155736-9520e82c474b
 	github.com/mitchellh/go-homedir v1.1.0
 	github.com/moby/buildkit v0.11.4
@@ -66,7 +66,7 @@ require (
 	k8s.io/klog v1.0.0
 	k8s.io/klog/v2 v2.130.1
 	k8s.io/kubectl v0.35.0
-	mvdan.cc/sh/v3 v3.5.1
+	mvdan.cc/sh/v3 v3.6.0
 	sigs.k8s.io/yaml v1.6.0
 )
 
